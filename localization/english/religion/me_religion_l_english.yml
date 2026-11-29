@@ -515,4 +515,6 @@
 
  # ME: Halal dietary law
  doctrine_me_diet_halal_name:0 "Halal"
+ doctrine_me_diet_halal_descriptive_name:0 "$doctrine_me_diet_halal_name$"
  doctrine_me_diet_halal_desc:0 "God has forbidden carrion, blood, the flesh of swine, and what has been slaughtered in any name but His. Lawful meat comes only from an animal slaughtered with the name of God pronounced over it; the pig is unclean and may not be eaten, sold or kept by the faithful."
+ doctrine_parameter_halal_diet:0 "Pork, carrion and blood are forbidden; other [GetTradeGoodCategory('trade_category_meat').GetName] is lawful when slaughtered in the name of God"

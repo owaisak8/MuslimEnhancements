@@ -1,23 +1,47 @@
-﻿# ME: Halal, the Islamic dietary law, in the vanilla 1.21 "Dietary Restrictions" doctrine group.
+﻿# ME: Halal, the Islamic dietary law, in the vanilla 1.21 "Dietary Restrictions" group (dietary_restrictions,
+# 00_doctrine_group_types.txt; doctrines in 40_doctrines_special.txt).
 # Pork, carrion, blood and meat not slaughtered in God's name are forbidden (Qur'an 2:173, 5:3, 6:145); all other meat
-# and leather are lawful, so the economy of a Halal faith works as with No Dietary Restrictions: meat and leather buildings
-# are allowed. Vanilla has no swine trade good, so the prohibition itself is shown as the faith's precept.
+# and leather are lawful. Its parameters are those of vanilla doctrine_diet_unrestricted, so buildings, needs and markets
+# work exactly as for an unrestricted faith (vanilla has no swine trade good to ban). halal_diet marks it for scripts.
 # Given to the Rites of every Muslim faith that historically kept it (see the Rites in common/religion/rite_types).
-# Not given to: the Qarmatians of Bahrayn, who by Nasir-i Khusraw's account ate the meat of every animal; Ha-Mim, who made
-# the sow lawful; the other Berberist faiths and the Isfahani faith, whose dietary laws are not those of Islam; and the
-# Ishaqiyya, for want of evidence either way.
+# Not given to: the Qarmatians of Bahrayn, who by Nasir-i Khusraw's account ate the meat of every animal; the Baqliyya,
+# who forbade slaughter altogether (they take vanilla special_doctrine_meat_forbidden); Ha-Mim, who made the sow lawful;
+# the other Berberist faiths and the Isfahani faith, whose dietary laws are not those of Islam; and the Ishaqiyya, for
+# want of evidence either way.
 doctrine_me_diet_halal = {
 	doctrine_group_type = dietary_restrictions
-	index = 9
-	divergence = 10
+	index = 6
+	divergence = 2.5 # as vanilla's other dietary doctrines
 
 	icon = "special_doctrine_teachings_of_the_prophet"
 
 	piety_cost = {
-		value = faith_doctrine_cost_low
+		value = faith_doctrine_cost_high # as vanilla's other dietary doctrines
 		if = {
-			limit = { rite_has_doctrine = doctrine_me_diet_halal }
+			limit = {
+				OR = {
+					rite_has_doctrine = doctrine_me_diet_halal
+					rite_has_doctrine = doctrine_diet_unrestricted # the same diet in practice
+				}
+			}
 			multiply = faith_unchanged_doctrine_cost_mult
+		}
+		else_if = {
+			limit = { rite_has_doctrine = special_doctrine_meat_forbidden_temples }
+			multiply = faith_changed_doctrine_cost_mult_two_step
+		}
+		else_if = {
+			limit = { rite_has_doctrine = special_doctrine_meat_forbidden_fish }
+			multiply = faith_changed_doctrine_cost_mult_three_step
+		}
+		else_if = {
+			limit = {
+				OR = {
+					rite_has_doctrine = special_doctrine_meat_forbidden
+					rite_has_doctrine = special_doctrine_nothing_of_the_slain
+				}
+			}
+			multiply = faith_changed_doctrine_cost_mult_four_step
 		}
 	}
 
@@ -30,7 +54,15 @@ doctrine_me_diet_halal = {
 	}
 
 	parameters = {
+		# vanilla doctrine_diet_unrestricted's parameters, unchanged
+		diet_unrestricted
 		meat_permitted
 		leather_permitted
+		# ME
+		halal_diet
+	}
+
+	character_modifier = {
+		health = 0.025 # the meat of the faithful is slaughtered, drained of blood and never carrion
 	}
 }

@@ -664,7 +664,7 @@ baqli = { # Baqlism/Baqliyyah, a form of Qarmatianism that was preached by Abu H
 	}
 
 	doctrines = {
-		doctrine_diet_unrestricted # ME: added for CK3 1.21, as vanilla did for its rites
+		special_doctrine_meat_forbidden # ME: the Baqliyya forbade slaughter; they ate herbs (baql)
 		muhammad_succession_zandaqa_doctrine
 		islam_secondary_group_zandaqa_qarmatian_doctrine # Zandaqa - Qarmatian
 		doctrine_no_head
