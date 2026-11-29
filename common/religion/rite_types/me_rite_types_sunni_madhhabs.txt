@@ -17,7 +17,7 @@ hanafi = { # Hanafi madhhab, prominent Sunni
 	}
 
 	doctrines = {
-		doctrine_diet_unrestricted
+		doctrine_me_diet_halal # ME: Halal - no swine, carrion or blood
 		doctrine_alcohol_highborn_only # Hanafi: wine is lawful property for dhimmis, so it is still made, sold and taxed in the realm
 		doctrine_usury_outsiders_only # Abu Hanifa and al-Shaybani: riba with non-Muslims in dar al-harb is not prohibited
 		muhammad_succession_sunni_doctrine
@@ -42,7 +42,7 @@ hanbali = { # Hanbali madhhab
 	}
 
 	doctrines = {
-		doctrine_diet_unrestricted
+		doctrine_me_diet_halal # ME: Halal - no swine, carrion or blood
 		muhammad_succession_sunni_doctrine
 		doctrine_pluralism_fundamentalist
 		islam_secondary_group_sunni_orthodox_doctrine # Sunni - Orthodox
@@ -65,7 +65,7 @@ maliki = { # Maliki madhhab
 	}
 
 	doctrines = {
-		doctrine_diet_unrestricted
+		doctrine_me_diet_halal # ME: Halal - no swine, carrion or blood
 		muhammad_succession_sunni_doctrine
 		doctrine_pluralism_pluralistic
 		islam_secondary_group_sunni_orthodox_doctrine # Sunni - Orthodox
@@ -88,7 +88,7 @@ shafii = { # Shafi'i madhhab
 	}
 
 	doctrines = {
-		doctrine_diet_unrestricted
+		doctrine_me_diet_halal # ME: Halal - no swine, carrion or blood
 		muhammad_succession_sunni_doctrine
 		doctrine_temporal_head
 		islam_secondary_group_sunni_orthodox_doctrine # Sunni - Orthodox

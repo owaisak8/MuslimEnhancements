@@ -18,7 +18,7 @@ nabi = { # Literal companions of and the followers of the Prophet (saw) at his t
 	}
 
 	doctrines = {
-		doctrine_diet_unrestricted
+		doctrine_me_diet_halal # ME: Halal - no swine, carrion or blood
 		# default Islam
 		special_doctrine_is_alb_faith # Righteous towards (and from) every Islamic faith
 	}
@@ -41,7 +41,7 @@ sahabah = { # Literal companions of and the followers of the Prophet (saw) at hi
 	}
 
 	doctrines = {
-		doctrine_diet_unrestricted
+		doctrine_me_diet_halal # ME: Halal - no swine, carrion or blood
 		# default Islam
 		special_doctrine_is_alb_faith # Righteous towards (and from) every Islamic faith
 	}
@@ -64,7 +64,7 @@ tabiun = { # Those who never met the Prophet (saw), but the ones who came after 
 	}
 
 	doctrines = {
-		doctrine_diet_unrestricted
+		doctrine_me_diet_halal # ME: Halal - no swine, carrion or blood
 		# default Islam
 		special_doctrine_is_alb_faith # Righteous towards (and from) every Islamic faith
 	}
@@ -88,7 +88,7 @@ mutazila = { # Rationalist school of Sunni Islam. Dominant between 8th and 10th 
 	}
 
 	doctrines = {
-		doctrine_diet_unrestricted # ME: added for CK3 1.21, as vanilla did for its rites
+		doctrine_me_diet_halal # ME: Halal - no swine, carrion or blood
 		muhammad_succession_sunni_doctrine
 		doctrine_temporal_head
 		doctrine_witchcraft_shunned
@@ -112,7 +112,7 @@ karrami = { # al-Karramiya - an Ascestic Sunni faith that was popular in Khorasa
 	}
 
 	doctrines = {
-		doctrine_diet_unrestricted # ME: added for CK3 1.21, as vanilla did for its rites
+		doctrine_me_diet_halal # ME: Halal - no swine, carrion or blood
 		muhammad_succession_sunni_doctrine
 		doctrine_temporal_head
 		doctrine_pluralism_pluralistic
@@ -138,7 +138,7 @@ imami = { # Ja'fari, the mainline Rite of the Ithna 'Ashari faith
 	}
 
 	doctrines = {
-		doctrine_diet_unrestricted
+		doctrine_me_diet_halal # ME: Halal - no swine, carrion or blood
 		muhammad_succession_shia_doctrine
 		doctrine_ghaib_head # Imamate, and Ghaib from the Major Occultation in 941 (see common/religion/doctrine_types/me_doctrine_ghaib.txt)
 		doctrine_witchcraft_shunned
@@ -181,7 +181,7 @@ alawite = {
 	}
 
 	doctrines = {
-		doctrine_diet_unrestricted
+		doctrine_me_diet_halal # ME: Halal - no swine, carrion or blood
 		doctrine_alcohol_permitted
 		doctrine_divorce_allowed
 		doctrine_adultery_men_crime
@@ -263,7 +263,7 @@ alevi = {
 	}
 
 	doctrines = {
-		doctrine_diet_unrestricted
+		doctrine_me_diet_halal # ME: Halal - no swine, carrion or blood
 		muhammad_succession_zandaqa_doctrine	#Technically Shia
 		doctrine_adultery_women_crime
 		doctrine_adultery_men_crime
@@ -350,7 +350,7 @@ zayidi = {
 	}
 
 	doctrines = {
-		doctrine_diet_unrestricted
+		doctrine_me_diet_halal # ME: Halal - no swine, carrion or blood
 		muhammad_succession_shia_doctrine
 		doctrine_witchcraft_shunned
 		doctrine_pluralism_pluralistic
@@ -386,7 +386,7 @@ salihi = { # Salihiyya - a Zayidi sub-sect that follows the Batriya position on 
 	}
 
 	doctrines = {
-		doctrine_diet_unrestricted # ME: added for CK3 1.21, as vanilla did for its rites
+		doctrine_me_diet_halal # ME: Halal - no swine, carrion or blood
 		muhammad_succession_shia_doctrine
 		doctrine_witchcraft_shunned
 		doctrine_pluralism_pluralistic
@@ -425,7 +425,7 @@ ismaili = { # Mainstream Ismailism
 	}
 
 	doctrines = {
-		doctrine_diet_unrestricted
+		doctrine_me_diet_halal # ME: Halal - no swine, carrion or blood
 		doctrine_temporal_head
 		muhammad_succession_shia_doctrine
 		doctrine_witchcraft_shunned
@@ -464,7 +464,7 @@ hafizi = { #Sub-sect of Musta'li Ismailism that places al-Hafiz as heir to the C
 	}
 
 	doctrines = {
-		doctrine_diet_unrestricted
+		doctrine_me_diet_halal # ME: Halal - no swine, carrion or blood
 		doctrine_temporal_head
 		muhammad_succession_shia_doctrine
 		doctrine_pluralism_fundamentalist
@@ -505,7 +505,7 @@ tayyibi = { #Sub-sect of Musta'li Ismailism that at-Tayyib as heir to the Caliph
 	}
 
 	doctrines = {
-		doctrine_diet_unrestricted # ME: added for CK3 1.21, as vanilla did for its rites
+		doctrine_me_diet_halal # ME: Halal - no swine, carrion or blood
 		doctrine_spiritual_head
 		muhammad_succession_shia_doctrine
 		doctrine_witchcraft_shunned
@@ -542,7 +542,7 @@ nizari = {
 	}
 
 	doctrines = {
-		doctrine_diet_unrestricted
+		doctrine_me_diet_halal # ME: Halal - no swine, carrion or blood
 		muhammad_succession_shia_doctrine
 		doctrine_clerical_succession_spiritual_fixed_appointment
 		doctrine_clerical_function_recruitment
@@ -587,7 +587,7 @@ ghulat = { # Ikhtilafism
 	}
 
 	doctrines = {
-		doctrine_diet_unrestricted
+		doctrine_me_diet_halal # ME: Halal - no swine, carrion or blood
 		muhammad_succession_zandaqa_doctrine
 		doctrine_witchcraft_shunned
 		islam_secondary_group_zandaqa_ghulat_doctrine # Zandaqa - Ghulat
@@ -705,7 +705,7 @@ druze = {
 	}
 
 	doctrines = {
-		doctrine_diet_unrestricted
+		doctrine_me_diet_halal # ME: Halal - no swine, carrion or blood
 		doctrine_monogamy
 		muhammad_succession_zandaqa_doctrine
 		islam_secondary_group_zandaqa_ghulat_doctrine # Zandaqa - Ghulat
@@ -739,7 +739,7 @@ ibadi = {
 	}
 
 	doctrines = {
-		doctrine_diet_unrestricted
+		doctrine_me_diet_halal # ME: Halal - no swine, carrion or blood
 		muhammad_succession_muhakkima_doctrine
 		doctrine_witchcraft_shunned
 		islam_secondary_group_muhakkima_moderate_doctrine # Muhakkima - Moderate
@@ -776,7 +776,7 @@ wahbiya = { # North African Ibadi Islam
 	}
 
 	doctrines = {
-		doctrine_diet_unrestricted # ME: added for CK3 1.21, as vanilla did for its rites
+		doctrine_me_diet_halal # ME: Halal - no swine, carrion or blood
 		muhammad_succession_muhakkima_doctrine
 		doctrine_witchcraft_shunned
 		islam_secondary_group_muhakkima_moderate_doctrine # Muhakkima - Moderate
@@ -813,7 +813,7 @@ nukkari = { # North African Ibadi schismatics who rejected the Rustamid imamate
 	}
 
 	doctrines = {
-		doctrine_diet_unrestricted # ME: added for CK3 1.21, as vanilla did for its rites
+		doctrine_me_diet_halal # ME: Halal - no swine, carrion or blood
 		muhammad_succession_muhakkima_doctrine
 		doctrine_witchcraft_shunned
 		islam_secondary_group_muhakkima_moderate_doctrine # Muhakkima - Moderate
@@ -849,7 +849,7 @@ azariqa = {
 	}
 
 	doctrines = {
-		doctrine_diet_unrestricted
+		doctrine_me_diet_halal # ME: Halal - no swine, carrion or blood
 		muhammad_succession_muhakkima_doctrine
 		doctrine_temporal_head
 		doctrine_witchcraft_shunned
@@ -895,7 +895,7 @@ najdat = {
 	}
 
 	doctrines = {
-		doctrine_diet_unrestricted
+		doctrine_me_diet_halal # ME: Halal - no swine, carrion or blood
 		muhammad_succession_muhakkima_doctrine
 		doctrine_temporal_head
 		doctrine_witchcraft_shunned
@@ -931,7 +931,7 @@ sufri = {
 	}
 
 	doctrines = {
-		doctrine_diet_unrestricted
+		doctrine_me_diet_halal # ME: Halal - no swine, carrion or blood
 		muhammad_succession_muhakkima_doctrine
 		doctrine_no_head
 		doctrine_divorce_allowed
@@ -968,7 +968,7 @@ masmudi = { # Reformist Sunni Islam (Almohads)
 	}
 
 	doctrines = {
-		doctrine_diet_unrestricted
+		doctrine_me_diet_halal # ME: Halal - no swine, carrion or blood
 		muhammad_succession_sunni_doctrine
 		doctrine_pluralism_fundamentalist
 		islam_secondary_group_sunni_puritanical_doctrine # Sunni - Puritanical
@@ -989,7 +989,7 @@ quranist = {
 	}
 
 	doctrines = {
-		doctrine_diet_unrestricted
+		doctrine_me_diet_halal # ME: Halal - no swine, carrion or blood
 		special_doctrine_jizya
 		muhammad_succession_zandaqa_doctrine
 		doctrine_no_head

@@ -1,0 +1,36 @@
+﻿# ME: Halal, the Islamic dietary law, in the vanilla 1.21 "Dietary Restrictions" doctrine group.
+# Pork, carrion, blood and meat not slaughtered in God's name are forbidden (Qur'an 2:173, 5:3, 6:145); all other meat
+# and leather are lawful, so the economy of a Halal faith works as with No Dietary Restrictions: meat and leather buildings
+# are allowed. Vanilla has no swine trade good, so the prohibition itself is shown as the faith's precept.
+# Given to the Rites of every Muslim faith that historically kept it (see the Rites in common/religion/rite_types).
+# Not given to: the Qarmatians of Bahrayn, who by Nasir-i Khusraw's account ate the meat of every animal; Ha-Mim, who made
+# the sow lawful; the other Berberist faiths and the Isfahani faith, whose dietary laws are not those of Islam; and the
+# Ishaqiyya, for want of evidence either way.
+doctrine_me_diet_halal = {
+	doctrine_group_type = dietary_restrictions
+	index = 9
+	divergence = 10
+
+	icon = "special_doctrine_teachings_of_the_prophet"
+
+	piety_cost = {
+		value = faith_doctrine_cost_low
+		if = {
+			limit = { rite_has_doctrine = doctrine_me_diet_halal }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+	}
+
+	is_shown = {
+		religion_tag = islam_religion
+	}
+
+	can_pick = {
+		religion_tag = islam_religion
+	}
+
+	parameters = {
+		meat_permitted
+		leather_permitted
+	}
+}
