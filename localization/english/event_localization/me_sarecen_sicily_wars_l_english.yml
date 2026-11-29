@@ -17,6 +17,8 @@
  zirid_intervention_cb_defeat_palermo:1 "[GetTitleByKey('c_palermo').GetNameNoTier] becomes [independent|E] and is ruled by a local noble."
  zirid_intervention_cb_defeat_agrigento:1 "[GetTitleByKey('c_agrigento').GetNameNoTier] becomes [independent|E] and is ruled by a local noble."
  zirid_intervention_cb_defeat_siracusa:1 "[GetTitleByKey('c_siracusa').GetNameNoTier] becomes [independent|E] and is ruled by a local noble."
+ zirid_intervention_cb_defeat_counties:0 "Every [county|E] the Zirids hold in [GetTitleByKey('d_sicily').GetNameNoTier] becomes [independent|E] under a local lord: [GetTitleByKey('c_caltagirone').GetNameNoTier] under Ibn 'Abbad, [GetTitleByKey('c_trapani').GetNameNoTier] under Ibn al-Ba'ba' and [GetTitleByKey('c_agrigento').GetNameNoTier] under Hammud, if they are free to take them. Counties held by anyone else are not affected."
+ zirid_intervention_cb_defeat_vassals:0 "Sicilian lords who swore fealty to the Zirids become [independent|E]."
 
 #Modifiers
  won_bari_war_modifier:0 "Expelled the Sarecens from Bari"

@@ -142,184 +142,197 @@ bari_partition_effect = {
 
 ## Zirid Intervention
 me_zirid_intervention_defeat_effect = {
-	custom_tooltip = zirid_intervention_cb_defeat_palermo
-	custom_tooltip = zirid_intervention_cb_defeat_agrigento
-	custom_tooltip = zirid_intervention_cb_defeat_siracusa
-	##The Zirids leave Sicily, only if their capital isn't in sicily. (to stop them from disappearing if they somehow lose all holdings in North Africa)
-	create_title_and_vassal_change = {
-		type = independency
-		save_scope_as = taifa_change
-		add_claim_on_loss = yes
-	}
-	if = {
-		limit = { 
-			scope:attacker = {
-				NOT = {
-					capital_county = {
+	custom_tooltip = zirid_intervention_cb_defeat_counties
+	custom_tooltip = zirid_intervention_cb_defeat_vassals
+
+	# ME: Only the counties the Zirids themselves hold in Sicily are lost; whoever holds the rest keeps it.
+	# (This used to hand over Palermo, Agrigento and Syracuse whoever held them, so the independent Ibn 'Abbad lost
+	# Syracuse, while the Zirids kept Caltagirone and Trapani, which they hold in 1066.)
+	title:d_sicily = {
+		every_in_de_jure_hierarchy = {
+			limit = {
+				tier = tier_county
+				exists = holder
+				holder = {
+					OR = {
+						this = scope:attacker
+						target_is_liege_or_above = scope:attacker
+					}
+				}
+			}
+			if = {
+				limit = {
+					holder = {
 						OR = {
-							this = title:c_palermo
-							this = title:c_agrigento
-							this = title:c_siracusa
+							this = scope:attacker
+							AND = {
+								exists = house
+								exists = scope:attacker.house
+								house = scope:attacker.house
+							}
 						}
 					}
 				}
+				add_to_temporary_list = me_zirid_sicily_counties
+			}
+			else = { # A Sicilian lord who had sworn fealty to the Zirids
+				holder = { add_to_temporary_list = me_sicily_taifa_lords }
 			}
 		}
-
-		title:d_sicily.holder = {
-			destroy_title = title:d_sicily
-		}
-
-		#Ibn al-Ba'ba' takes Palermo
-		if = {
-			limit = {
-				character:ss_taifa_003 = {
-					is_alive = yes
-					is_landed = no
-				}
-			}
-			character:ss_taifa_003 = { save_scope_as = palermo_leader }
-			title:c_palermo = {
-				change_title_holder = {
-					holder = character:ss_taifa_003
-					change = scope:taifa_change
-					take_baronies = yes
-				}
-			}
-		}
-		else = {
-			title:c_palermo = { save_scope_as = palermo }
-			create_character = {
-				location = scope:palermo.capital_province
-				template = palermo_leader_template
-				faith = scope:palermo.faith
-				culture = scope:palermo.culture
-				save_scope_as = palermo_leader
-				gender_female_chance = {
-					if = {
-						limit = { scope:the_faith = { has_doctrine = doctrine_gender_male_dominated } }
-						add = 0
-					}
-					else_if = {
-						limit = { scope:the_faith = { has_doctrine = doctrine_gender_female_dominated } }
-						add = 100
-					}
-					else = {
-						add = 50
-					}
-				}
-			}
-			title:c_palermo = {
-				change_title_holder = {
-					holder = scope:palermo_leader
-					change = scope:taifa_change
-					take_baronies = yes
-				}
-			}
-		}
-	
-		#Hammud takes Castrogiovanni (Agrigento)
-		if = {
-			limit = {
-				character:maghrebi0014 = {
-					is_alive = yes
-					is_landed = no
-				}
-			}
-			character:maghrebi0014 = { save_scope_as = castrogiovanni_leader }
-			title:c_agrigento = {
-				change_title_holder = {
-					holder = character:maghrebi0014
-					change = scope:taifa_change
-					take_baronies = yes
-				}
-			}
-		}
-		else = {
-			title:c_agrigento = { save_scope_as = castrogiovanni }
-			create_character = {
-				location = scope:castrogiovanni.capital_province
-				template = castrogiovanni_leader_template
-				faith = scope:castrogiovanni.faith
-				culture = scope:castrogiovanni.culture
-				save_scope_as = castrogiovanni_leader
-			}
-			title:c_agrigento = {
-				change_title_holder = {
-					holder = scope:castrogiovanni_leader
-					change = scope:taifa_change
-					take_baronies = yes
-				}
-			}
-		}
-		
-		#Ibn Abbad takes Syracuse
-		if = {
-			limit = {
-				character:20829 = {
-					is_alive = yes
-					is_landed = no
-				}
-			}
-			character:20829 = { save_scope_as = syracuse_leader }
-			title:c_siracusa = {
-				change_title_holder = {
-					holder = character:20829
-					change = scope:taifa_change
-					take_baronies = yes
-				}
-			}
-		}
-		else = {
-			title:c_siracusa = { save_scope_as = syracuse }
-			create_character = {
-				location = scope:syracuse.capital_province
-				template = syracuse_leader_template
-				faith = scope:syracuse.faith
-				culture = scope:syracuse.culture
-				save_scope_as = syracuse_leader
-				gender_female_chance = 0
-			}
-			title:c_siracusa = {
-				change_title_holder = {
-					holder = scope:syracuse_leader
-					change = scope:taifa_change
-					take_baronies = yes
-				}
-			}
-		}
-		hidden_effect = { taifa_independency_effect }
 	}
-	resolve_title_and_vassal_change = scope:taifa_change
-	
-	hidden_effect = {
+
+	## The Zirids leave Sicily, only if their capital isn't in Sicily (so they don't disappear if they have somehow lost all their holdings in North Africa).
+	if = {
+		limit = {
+			scope:attacker = {
+				exists = capital_county
+				capital_county = {
+					NOT = { is_in_list = me_zirid_sicily_counties }
+				}
+			}
+		}
+		create_title_and_vassal_change = {
+			type = independency
+			save_scope_as = taifa_change
+			add_claim_on_loss = yes
+		}
+
+		if = {
+			limit = {
+				exists = title:d_sicily.holder
+				title:d_sicily.holder = {
+					OR = {
+						this = scope:attacker
+						target_is_liege_or_above = scope:attacker
+					}
+				}
+			}
+			title:d_sicily.holder = {
+				destroy_title = title:d_sicily
+			}
+		}
+
+		# The taifa lords of 1068 take their towns, where they are free to
+		#Ibn 'Abbad (Benavert) takes Caltagirone
+		me_zirid_sicily_taifa_county_effect = {
+			COUNTY = title:c_caltagirone
+			LEADER = character:20829
+			TEMPLATE = syracuse_leader_template
+		}
+		#Ibn al-Ba'ba' takes Trapani
+		me_zirid_sicily_taifa_county_effect = {
+			COUNTY = title:c_trapani
+			LEADER = character:ss_taifa_003
+			TEMPLATE = palermo_leader_template
+		}
+		#Hammud takes Agrigento (Castrogiovanni)
+		me_zirid_sicily_taifa_county_effect = {
+			COUNTY = title:c_agrigento
+			LEADER = character:maghrebi0014
+			TEMPLATE = castrogiovanni_leader_template
+		}
+		# Any other county the Zirids hold in Sicily goes to a local noble
+		every_in_list = {
+			list = me_zirid_sicily_counties
+			limit = {
+				NOT = {
+					this = title:c_caltagirone
+					this = title:c_trapani
+					this = title:c_agrigento
+				}
+			}
+			save_temporary_scope_as = me_taifa_county
+			scope:attacker = {
+				create_character = {
+					location = scope:me_taifa_county.title_province
+					template = palermo_leader_template
+					faith = scope:me_taifa_county.faith
+					culture = scope:me_taifa_county.culture
+					gender_female_chance = 0
+					save_temporary_scope_as = me_taifa_lord
+				}
+			}
+			change_title_holder = {
+				holder = scope:me_taifa_lord
+				change = scope:taifa_change
+				take_baronies = yes
+			}
+			scope:me_taifa_lord = { add_to_temporary_list = me_sicily_taifa_lords }
+		}
+		hidden_effect = { taifa_independency_effect = yes }
+		resolve_title_and_vassal_change = scope:taifa_change
+
+		# Every new taifa lord, and every Sicilian lord who had sworn to the Zirids, is independent
 		create_title_and_vassal_change = {
 			type = independency
 			save_scope_as = taifa_indep_change
 			add_claim_on_loss = no
 		}
-		title:c_palermo.holder = { save_scope_as = palermo_ruler }
-		title:c_agrigento.holder = { save_scope_as = castrogiovanni_ruler }
-		title:c_siracusa.holder = { save_scope_as = syracuse_ruler }
-		scope:palermo_ruler = {
-			change_liege_or_become_independent = {
-				CHANGE = scope:taifa_indep_change
-				VASSAL = scope:palermo_ruler
+		every_in_list = {
+			list = me_sicily_taifa_lords
+			limit = {
+				is_alive = yes
+				is_landed = yes
+				is_independent_ruler = no
 			}
-		}
-		scope:castrogiovanni_ruler = {
-			change_liege_or_become_independent = {
-				CHANGE = scope:taifa_indep_change
-				VASSAL = scope:castrogiovanni_ruler
-			}
-		}
-		scope:syracuse_ruler = {
-			change_liege_or_become_independent = {
-				CHANGE = scope:taifa_indep_change
-				VASSAL = scope:syracuse_ruler
-			}
+			becomes_independent = { change = scope:taifa_indep_change }
 		}
 		resolve_title_and_vassal_change = scope:taifa_indep_change
+	}
+}
+
+# ME: gives $COUNTY$ to the historical taifa lord $LEADER$ if it is a Zirid county and he is free to take it
+# (alive, not a Zirid, and either unlanded or an independent ruler in Sicily); otherwise to a new local lord made from $TEMPLATE$.
+# Call only from me_zirid_intervention_defeat_effect.
+me_zirid_sicily_taifa_county_effect = {
+	if = {
+		limit = {
+			$COUNTY$ = { is_in_list = me_zirid_sicily_counties }
+		}
+		$COUNTY$ = { save_temporary_scope_as = me_taifa_county }
+		if = {
+			limit = {
+				$LEADER$ = {
+					is_alive = yes
+					NOT = { this = scope:attacker }
+					NOT = { target_is_liege_or_above = scope:attacker }
+					trigger_if = {
+						limit = {
+							exists = house
+							exists = scope:attacker.house
+						}
+						NOT = { house = scope:attacker.house }
+					}
+					OR = {
+						is_landed = no
+						AND = {
+							is_independent_ruler = yes
+							capital_county = { target_is_de_jure_liege_or_above = title:d_sicily }
+						}
+					}
+				}
+			}
+			$LEADER$ = { save_temporary_scope_as = me_taifa_lord }
+		}
+		else = {
+			scope:attacker = {
+				create_character = {
+					location = scope:me_taifa_county.title_province
+					template = $TEMPLATE$
+					faith = scope:me_taifa_county.faith
+					culture = scope:me_taifa_county.culture
+					save_temporary_scope_as = me_taifa_lord
+				}
+			}
+		}
+		scope:me_taifa_county = {
+			change_title_holder = {
+				holder = scope:me_taifa_lord
+				change = scope:taifa_change
+				take_baronies = yes
+			}
+		}
+		scope:me_taifa_lord = { add_to_temporary_list = me_sicily_taifa_lords }
 	}
 }
 
