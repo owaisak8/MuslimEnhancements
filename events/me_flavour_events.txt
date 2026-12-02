@@ -3,7 +3,7 @@
 #####
 # ME: flavour events for the Muslim world
 # 0001 - Khutba and sikka (me_khutba_sikka_decision)
-# 0002 - A madrasa is founded (me_found_madrasa_decision)
+# 0002 - A madrasa is founded (me_found_madrasa_decision in me_institutions_decisions.txt; scope:me_madrasa_county)
 # 0003 - The Mawlid (me_hold_mawlid_decision)
 # 0004 - A faqih arrives (me_invite_faqih_decision)
 #####
@@ -90,6 +90,7 @@ me_flavour.0002 = {
 	# For my own school
 	option = {
 		name = me_flavour.0002.a
+		custom_tooltip = me_flavour.0002.a.tt # the madrasa teaches my madhhab and spreads it (var:me_madrasa_rite stays)
 		add_piety = medium_piety_gain
 		stress_impact = {
 			zealous = minor_stress_impact_loss
@@ -102,7 +103,11 @@ me_flavour.0002 = {
 	# Chairs for all the schools, as at the Mustansiriyya
 	option = {
 		name = me_flavour.0002.b
-		add_prestige = minor_prestige_gain
+		custom_tooltip = me_flavour.0002.b.tt
+		scope:me_madrasa_county ?= {
+			remove_variable = me_madrasa_rite # teaches every school, so spreads none
+		}
+		add_prestige = medium_prestige_gain
 		add_learning_lifestyle_xp = medium_lifestyle_xp
 		ai_chance = {
 			base = 40

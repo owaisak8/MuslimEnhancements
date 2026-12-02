@@ -1,0 +1,64 @@
+﻿# ME: Islamic institutions - judiciary, waqf, madrasas, dhimma and madhhab spread
+# (laws: common/laws/me_islamic_laws.txt, decisions: common/decisions/me_institutions_decisions.txt)
+
+# A Muslim ruler of a duchy or more: may have the judiciary and dhimma laws
+me_institutions_islamic_ruler_trigger = {
+	is_landed = yes
+	faith.religion = religion:islam_religion
+	highest_held_title_tier >= tier_duchy
+}
+
+# The judiciary was not changed in the last 10 years
+me_judiciary_no_cooldown_trigger = {
+	custom_tooltip = {
+		text = me_judiciary_cooldown_tt
+		NOT = { has_variable = me_judiciary_cooldown }
+	}
+}
+
+# County scope
+me_county_has_waqf_trigger = {
+	has_county_modifier = me_waqf_county_modifier
+}
+
+# County scope: a madrasa with a waqf to pay for it
+me_county_has_funded_madrasa_trigger = {
+	has_county_modifier = me_madrasa_county_modifier
+	has_county_modifier = me_waqf_county_modifier
+}
+
+# County scope: a Muslim county where a waqf could be endowed
+me_county_can_have_waqf_trigger = {
+	faith.religion = religion:islam_religion
+	NOT = { has_county_modifier = me_waqf_county_modifier }
+	NOT = { has_county_modifier = me_waqf_seized_county_modifier }
+}
+
+# County scope: a waqf here could support a new madrasa
+me_county_can_have_madrasa_trigger = {
+	faith.religion = religion:islam_religion
+	has_county_modifier = me_waqf_county_modifier
+	NOT = { has_county_modifier = me_madrasa_county_modifier }
+}
+
+# County scope: has a protected community of at least $SHARE$ per cent
+me_county_has_dhimmi_community_trigger = {
+	exists = var:me_dhimmi_share
+	var:me_dhimmi_share >= $SHARE$
+}
+
+# Character scope: the dhimma policy that applies to $RULER$'s counties is $LAW$. Uses the top liege's law if they
+# are a Muslim ruler with the dhimma laws, otherwise $RULER$'s own (Protection if they have none).
+me_dhimma_policy_is_trigger = {
+	trigger_if = {
+		limit = { $RULER$.top_liege = { me_institutions_islamic_ruler_trigger = yes } }
+		$RULER$.top_liege = { has_realm_law = $LAW$ }
+	}
+	trigger_else_if = {
+		limit = { $RULER$ = { me_institutions_islamic_ruler_trigger = yes } }
+		$RULER$ = { has_realm_law = $LAW$ }
+	}
+	trigger_else = {
+		always = $DEFAULT$
+	}
+}

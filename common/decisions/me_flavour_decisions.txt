@@ -46,59 +46,8 @@ me_khutba_sikka_decision = {
 	}
 }
 
-# Found a madrasa, as Nizam al-Mulk did with his Nizamiyyas and al-Mustansir with the Mustansiriyya of Baghdad.
-me_found_madrasa_decision = {
-	picture = {
-		reference = "gfx/interface/illustrations/decisions/decision_quran_teacher.dds"
-	}
-	sort_order = 75
 
-	desc = me_found_madrasa_decision_desc
-	selection_tooltip = me_found_madrasa_decision_tooltip
-
-	ai_check_interval = 120
-
-	is_shown = {
-		is_landed = yes
-		faith.religion = religion:islam_religion
-		highest_held_title_tier >= tier_duchy
-	}
-
-	is_valid_showing_failures_only = {
-		is_imprisoned = no
-		is_available_adult = yes
-		custom_tooltip = {
-			text = me_found_madrasa_already_tt
-			capital_county ?= { NOT = { has_county_modifier = me_madrasa_county_modifier } }
-		}
-	}
-
-	cost = {
-		gold = {
-			value = major_gold_value
-		}
-	}
-
-	effect = {
-		capital_county ?= {
-			add_county_modifier = me_madrasa_county_modifier
-		}
-		trigger_event = me_flavour.0002
-	}
-
-	ai_potential = {
-		is_at_war = no
-		gold >= 500
-	}
-
-	ai_will_do = {
-		base = 10
-		modifier = {
-			add = 20
-			has_trait = zealous
-		}
-	}
-}
+# me_found_madrasa_decision moved to me_institutions_decisions.txt (now founded on a waqf, in any county)
 
 # Hold the Mawlid, the Prophet's birthday: first kept at the Fatimid court, made a great public festival by Gokbori of Irbil.
 me_hold_mawlid_decision = {

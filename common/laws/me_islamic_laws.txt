@@ -1,0 +1,274 @@
+﻿# ME: Islamic realm laws (groups in common/law_groups/me_islamic_law_groups.txt)
+#
+# Judiciary (me_judiciary_law)
+#   Shari'a Courts - the qadis judge by the Shari'a and the ruler leaves them be. The ulama and zealous vassals approve,
+#                    madrasas spread their madhhab faster, and the ruler cannot touch waqf property.
+#   Mazalim Courts - beside the qadis the ruler sits in the mazalim, the court of grievances against officials, as the
+#                    Abbasids, Tulunids and Fatimids did. Unlocks "Hold a Mazalim Session".
+#   Siyasa Courts  - the ruler's own officials judge by siyasa (discretionary royal justice) and the ruler appoints
+#                    and dismisses qadis at will. More revenue, angrier ulama; waqfs can be seized; madrasas spread
+#                    their madhhab more slowly. Kingdoms and empires only.
+#   Changing the judiciary has a 10-year cooldown. Moving to Siyasa angers the ulama (me_institutions.0001); returning
+#   to Shari'a Courts reconciles them (me_institutions.0002).
+#
+# Dhimma (me_dhimma_law) - see common/scripted_effects/me_institutions_effects.txt for communities
+#   Protection   - the dhimma as the jurists set it out: protection and freedom of worship for the jizya.
+#   Autonomy     - communities run their own affairs under their own leaders (catholicos, exilarch, mobad).
+#                  Less resentment from non-Muslims and slower decline of communities, but less jizya reaches the ruler.
+#   Pressure     - the distinguishing rules enforced and conversion pressed, as under al-Mutawakkil or al-Hakim.
+#                  More jizya and zealous approval; more resentment, communities shrink fast and may riot.
+
+#################
+# Judiciary
+
+me_judiciary_shariah_courts = {
+	law_group_type = me_judiciary_law
+	index = 0
+
+	modifier = {
+		zealot_opinion = 10
+		monthly_piety_gain_mult = 0.05
+	}
+
+	can_keep = {
+		me_institutions_islamic_ruler_trigger = yes
+	}
+
+	can_pass = {
+		me_judiciary_no_cooldown_trigger = yes
+	}
+
+	requires_approve = { always = no }
+
+	pass_cost = {
+		prestige = medium_prestige_value
+	}
+
+	on_pass = {
+		me_judiciary_set_cooldown_effect = yes
+		if = {
+			limit = { has_realm_law = me_judiciary_siyasa_courts }
+			trigger_event = me_institutions.0002
+		}
+	}
+
+	ai_will_do = {
+		value = 50
+		if = {
+			limit = { has_trait = zealous }
+			add = 50
+		}
+		if = {
+			limit = { has_trait = cynical }
+			add = -40
+		}
+	}
+}
+
+me_judiciary_mazalim_courts = {
+	law_group_type = me_judiciary_law
+	index = 1
+
+	modifier = {
+		zealot_opinion = 5
+		monthly_prestige_gain_mult = 0.05
+	}
+
+	can_have = {
+		me_institutions_islamic_ruler_trigger = yes
+	}
+
+	can_keep = {
+		me_institutions_islamic_ruler_trigger = yes
+	}
+
+	can_pass = {
+		me_judiciary_no_cooldown_trigger = yes
+	}
+
+	requires_approve = { always = no }
+
+	pass_cost = {
+		prestige = medium_prestige_value
+	}
+
+	on_pass = {
+		me_judiciary_set_cooldown_effect = yes
+		if = {
+			limit = { has_realm_law = me_judiciary_siyasa_courts }
+			trigger_event = me_institutions.0002
+		}
+	}
+
+	ai_will_do = {
+		value = 40
+		if = {
+			limit = { has_trait = just }
+			add = 40
+		}
+		if = {
+			limit = { has_trait = diligent }
+			add = 20
+		}
+		if = {
+			limit = { has_trait = lazy }
+			add = -30
+		}
+	}
+}
+
+me_judiciary_siyasa_courts = {
+	law_group_type = me_judiciary_law
+	index = 2
+
+	modifier = {
+		domain_tax_mult = 0.05
+		zealot_opinion = -15
+		monthly_piety_gain_mult = -0.1
+	}
+
+	can_have = {
+		me_institutions_islamic_ruler_trigger = yes
+		highest_held_title_tier >= tier_kingdom
+	}
+
+	can_keep = {
+		me_institutions_islamic_ruler_trigger = yes
+		highest_held_title_tier >= tier_kingdom
+	}
+
+	can_pass = {
+		me_judiciary_no_cooldown_trigger = yes
+	}
+
+	requires_approve = { always = no }
+
+	pass_cost = {
+		prestige = major_prestige_value
+	}
+
+	on_pass = {
+		me_judiciary_set_cooldown_effect = yes
+		trigger_event = me_institutions.0001
+	}
+
+	ai_will_do = {
+		value = 10
+		if = {
+			limit = { has_trait = greedy }
+			add = 30
+		}
+		if = {
+			limit = { has_trait = cynical }
+			add = 30
+		}
+		if = {
+			limit = { has_trait = zealous }
+			add = -100
+		}
+	}
+}
+
+#################
+# Dhimma
+
+me_dhimma_protection = {
+	law_group_type = me_dhimma_law
+	index = 0
+
+	modifier = {
+		different_faith_popular_opinion_mult = -0.1
+	}
+
+	can_keep = {
+		me_institutions_islamic_ruler_trigger = yes
+	}
+
+	requires_approve = { always = no }
+
+	pass_cost = {
+		prestige = medium_prestige_value
+	}
+
+	ai_will_do = {
+		value = 50
+	}
+}
+
+me_dhimma_autonomy = {
+	law_group_type = me_dhimma_law
+	index = 1
+
+	modifier = {
+		different_faith_popular_opinion_mult = -0.25
+		domain_tax_different_faith_mult = -0.05
+		zealot_opinion = -5
+	}
+
+	can_have = {
+		me_institutions_islamic_ruler_trigger = yes
+	}
+
+	can_keep = {
+		me_institutions_islamic_ruler_trigger = yes
+	}
+
+	requires_approve = { always = no }
+
+	pass_cost = {
+		prestige = medium_prestige_value
+	}
+
+	ai_will_do = {
+		value = 20
+		if = {
+			limit = { has_trait = compassionate }
+			add = 30
+		}
+		if = {
+			limit = { has_trait = cynical }
+			add = 20
+		}
+		if = {
+			limit = { has_trait = zealous }
+			add = -50
+		}
+	}
+}
+
+me_dhimma_pressure = {
+	law_group_type = me_dhimma_law
+	index = 2
+
+	modifier = {
+		different_faith_popular_opinion_mult = 0.25
+		domain_tax_different_faith_mult = 0.1
+		zealot_opinion = 10
+	}
+
+	can_have = {
+		me_institutions_islamic_ruler_trigger = yes
+	}
+
+	can_keep = {
+		me_institutions_islamic_ruler_trigger = yes
+	}
+
+	requires_approve = { always = no }
+
+	pass_cost = {
+		piety = medium_piety_value
+	}
+
+	ai_will_do = {
+		value = 0
+		if = {
+			limit = { has_trait = zealous }
+			add = 40
+		}
+		if = {
+			limit = { has_trait = compassionate }
+			add = -40
+		}
+	}
+}

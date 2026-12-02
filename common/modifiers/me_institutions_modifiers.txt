@@ -1,0 +1,94 @@
+﻿# ME: Islamic institutions (common/scripted_effects/me_institutions_effects.txt)
+# me_madrasa_county_modifier is in me_flavour_modifiers.txt (kept there for old saves)
+
+#################
+# Waqf
+
+me_waqf_county_modifier = { # A pious endowment: its lands leave the tax rolls, its income keeps mosque, school and fountain
+	icon = county_modifier_prosperity_positive
+	popular_opinion_add = 5
+	prosperity_growth_factor = small_prosperity_growth_gain
+	agricultural_tax_mult = -0.1
+}
+
+me_waqf_seized_county_modifier = { # The ruler took the endowment's lands
+	icon = county_modifier_opinion_negative
+	popular_opinion_add = -15
+}
+
+me_madrasa_renowned_county_modifier = { # A famed teacher stayed on at the madrasa
+	icon = county_modifier_opinion_positive
+	popular_opinion_add = 5
+	prosperity_growth_factor = small_prosperity_growth_gain
+}
+
+#################
+# Scholars
+
+me_ijaza_modifier = { # Holds an ijaza, a licence to teach
+	icon = learning_positive
+	learning = 2
+	monthly_piety_gain_mult = 0.1
+}
+
+#################
+# Judiciary
+
+me_mazalim_justice_county_modifier = { # The ruler gave redress against an official
+	icon = county_modifier_opinion_positive
+	popular_opinion_add = 10
+}
+
+me_mazalim_injustice_county_modifier = { # The ruler sided with his official
+	icon = county_modifier_opinion_negative
+	popular_opinion_add = -10
+}
+
+me_ulama_estranged_modifier = { # The ulama will not serve a ruler who sidelined the qadis
+	icon = piety_negative
+	monthly_piety_gain_mult = -0.15
+	zealot_opinion = -10
+}
+
+me_ulama_reconciled_modifier = { # The ulama welcomed the qadis' return
+	icon = piety_positive
+	monthly_piety_gain_mult = 0.1
+	zealot_opinion = 5
+}
+
+#################
+# Protected (dhimmi) communities
+
+me_dhimmi_community_large_modifier = { # A large community paying the jizya
+	icon = county_modifier_prosperity_positive
+	civic_tax_mult = 0.1
+}
+
+me_dhimmi_community_small_modifier = { # A small community paying the jizya
+	icon = county_modifier_prosperity_positive
+	civic_tax_mult = 0.05
+}
+
+me_dhimmi_pressure_tension_modifier = { # Tension over the pressure on a large community
+	icon = county_modifier_opinion_negative
+	popular_opinion_add = -5
+}
+
+me_dhimmi_riot_county_modifier = { # Riots against the community, or by it
+	icon = county_modifier_control_negative
+	popular_opinion_add = -10
+	prosperity_growth_factor = -0.1
+}
+
+me_dhimmi_concession_county_modifier = { # The community's grievances were heard
+	icon = county_modifier_opinion_positive
+	popular_opinion_add = 5
+}
+
+#################
+# Madhhab disputes
+
+me_madhhab_dispute_county_modifier = { # The old school's ulama dispute the new school's hold on the mosque
+	icon = county_modifier_opinion_negative
+	popular_opinion_add = -10
+}

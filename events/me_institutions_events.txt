@@ -1,0 +1,701 @@
+﻿namespace = me_institutions
+
+#####
+# ME: Islamic institutions (common/scripted_effects/me_institutions_effects.txt)
+# 0001 - The ruler moves the courts to Siyasa: the ulama protest
+# 0002 - The qadis' courts are restored: the ulama are reconciled
+# 0010 - A mazalim session (me_hold_mazalim_session_decision)
+# 0021 - A student of the ruler's madrasa earns his ijaza (yearly pulse; scope:me_madrasa_county)
+# 0022 - Seizing a waqf (me_seize_waqf_decision; scope:me_waqf_county)
+# 0030 - Riots where Pressure meets a large protected community (yearly pulse; scope:me_dhimmi_county)
+# 0031 - A protected community asks the ruler to confirm its new head (yearly pulse; scope:me_dhimmi_county)
+# 0040 - A madrasa has brought a county to its madhhab; the old school's ulama protest
+#        (scope:me_spread_county, scope:me_old_rite, scope:me_new_rite, scope:me_source_madrasa)
+#####
+
+#################
+# Judiciary
+
+# Siyasa adopted
+me_institutions.0001 = {
+	type = character_event
+	title = me_institutions.0001.t
+	desc = {
+		desc = me_institutions.0001.desc
+		triggered_desc = {
+			trigger = { exists = scope:me_chief_qadi }
+			desc = me_institutions.0001.desc_qadi
+		}
+	}
+	theme = realm
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = personality_cynical
+	}
+	right_portrait = {
+		trigger = { exists = scope:me_chief_qadi }
+		character = scope:me_chief_qadi
+		animation = disapproval
+	}
+
+	immediate = {
+		if = {
+			limit = { employs_court_position = chief_qadi_court_position }
+			random_court_position_holder = {
+				type = chief_qadi_court_position
+				save_scope_as = me_chief_qadi
+			}
+		}
+	}
+
+	# My officials will judge; the qadis may keep to marriage and inheritance
+	option = {
+		name = me_institutions.0001.a
+		add_character_modifier = {
+			modifier = me_ulama_estranged_modifier
+			years = 10
+		}
+		every_vassal = {
+			limit = { has_trait = zealous }
+			custom = me_zealous_vassals
+			add_opinion = {
+				target = root
+				modifier = me_sidelined_the_qadis_opinion
+			}
+		}
+		if = {
+			limit = { exists = scope:me_chief_qadi }
+			scope:me_chief_qadi = {
+				add_opinion = {
+					target = root
+					modifier = me_sidelined_the_qadis_opinion
+				}
+			}
+			revoke_court_position = {
+				recipient = scope:me_chief_qadi
+				court_position = chief_qadi_court_position
+			}
+		}
+		stress_impact = {
+			zealous = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+			modifier = {
+				add = 40
+				has_trait = arrogant
+			}
+		}
+	}
+
+	# Endow their mosques and colleges to soften the blow
+	option = {
+		name = me_institutions.0001.b
+		remove_treasury_or_gold = medium_treasury_or_gold_value
+		every_vassal = {
+			limit = { has_trait = zealous }
+			custom = me_zealous_vassals
+			add_opinion = {
+				target = root
+				modifier = me_sidelined_the_qadis_opinion
+			}
+		}
+		stress_impact = {
+			greedy = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 60
+			modifier = {
+				add = -40
+				has_trait = greedy
+			}
+		}
+	}
+}
+
+# The qadis' courts restored after Siyasa
+me_institutions.0002 = {
+	type = character_event
+	title = me_institutions.0002.t
+	desc = me_institutions.0002.desc
+	theme = faith
+	override_background = { reference = temple_mosque }
+	left_portrait = {
+		character = root
+		animation = personality_honorable
+	}
+
+	option = {
+		name = me_institutions.0002.a
+		if = {
+			limit = { has_character_modifier = me_ulama_estranged_modifier }
+			remove_character_modifier = me_ulama_estranged_modifier
+		}
+		add_character_modifier = {
+			modifier = me_ulama_reconciled_modifier
+			years = 5
+		}
+		add_piety = minor_piety_gain
+	}
+}
+
+# A mazalim session
+me_institutions.0010 = {
+	type = character_event
+	title = me_institutions.0010.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:me_official }
+				desc = me_institutions.0010.desc_official
+			}
+			desc = me_institutions.0010.desc_generic
+		}
+	}
+	theme = realm
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = personality_rational
+	}
+	right_portrait = {
+		trigger = { exists = scope:me_official }
+		character = scope:me_official
+		animation = worry
+	}
+
+	immediate = {
+		capital_county ?= { save_scope_as = me_mazalim_county }
+		# The complaint is against the ruler's steward, or else against a vassal who taxes in his name
+		if = {
+			limit = {
+				exists = cp:councillor_steward
+				NOT = { cp:councillor_steward = root }
+			}
+			cp:councillor_steward = { save_scope_as = me_official }
+		}
+		else_if = {
+			limit = {
+				any_vassal = {
+					is_ai = yes
+					highest_held_title_tier <= tier_county
+				}
+			}
+			random_vassal = {
+				limit = {
+					is_ai = yes
+					highest_held_title_tier <= tier_county
+				}
+				weight = {
+					base = 1
+					modifier = {
+						add = 5
+						has_trait = greedy
+					}
+				}
+				save_scope_as = me_official
+			}
+		}
+	}
+
+	# Restore what was taken and punish the official
+	option = {
+		name = me_institutions.0010.a
+		scope:me_mazalim_county ?= {
+			add_county_modifier = {
+				modifier = me_mazalim_justice_county_modifier
+				years = 5
+			}
+		}
+		if = {
+			limit = { exists = scope:me_official }
+			scope:me_official = {
+				add_opinion = {
+					target = root
+					modifier = me_punished_me_at_mazalim_opinion
+				}
+			}
+		}
+		add_legitimacy = minor_legitimacy_gain
+		add_prestige = minor_prestige_gain
+		stress_impact = {
+			just = minor_stress_impact_loss
+			arbitrary = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 50
+			modifier = {
+				add = 40
+				has_trait = just
+			}
+		}
+	}
+
+	# The official acted within his rights
+	option = {
+		name = me_institutions.0010.b
+		add_treasury_or_gold = minor_treasury_or_gold_value
+		scope:me_mazalim_county ?= {
+			add_county_modifier = {
+				modifier = me_mazalim_injustice_county_modifier
+				years = 5
+			}
+		}
+		if = {
+			limit = { exists = scope:me_official }
+			scope:me_official = {
+				add_opinion = {
+					target = root
+					modifier = me_heard_my_grievance_opinion
+				}
+			}
+		}
+		add_legitimacy = minor_legitimacy_loss
+		stress_impact = {
+			just = medium_stress_impact_gain
+			greedy = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 20
+			modifier = {
+				add = 30
+				has_trait = greedy
+			}
+		}
+	}
+
+	# Send the case to the qadi
+	option = {
+		name = me_institutions.0010.c
+		add_piety = minor_piety_gain
+		ai_chance = {
+			base = 30
+			modifier = {
+				add = 20
+				has_trait = zealous
+			}
+		}
+	}
+}
+
+#################
+# Waqf and madrasas
+
+# A student earns his ijaza
+me_institutions.0021 = {
+	type = character_event
+	title = me_institutions.0021.t
+	desc = {
+		desc = me_institutions.0021.desc
+		triggered_desc = {
+			trigger = {
+				highest_held_title_tier >= tier_kingdom
+				NOT = { employs_court_position = chief_qadi_court_position }
+			}
+			desc = me_institutions.0021.desc_qadi
+		}
+	}
+	theme = education
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = personality_rational
+	}
+	right_portrait = {
+		character = scope:me_new_alim
+		animation = happiness
+	}
+
+	trigger = {
+		exists = scope:me_madrasa_county
+		scope:me_madrasa_county = { me_county_has_funded_madrasa_trigger = yes }
+	}
+
+	immediate = {
+		# He learned the madrasa's madhhab if it belongs to the ruler's faith, else the ruler's own
+		if = {
+			limit = {
+				exists = scope:me_madrasa_county.var:me_madrasa_rite
+				scope:me_madrasa_county.var:me_madrasa_rite.faith = root.faith
+			}
+			scope:me_madrasa_county.var:me_madrasa_rite = { save_scope_as = me_alim_rite }
+		}
+		else = {
+			root.rite = { save_scope_as = me_alim_rite }
+		}
+		create_character = {
+			age = { 25 40 }
+			gender_female_chance = 0
+			location = scope:me_madrasa_county.title_province
+			employer = root
+			faith = root.faith
+			rite = scope:me_alim_rite
+			culture = scope:me_madrasa_county.culture
+			trait = education_learning_3
+			random_traits = yes
+			learning = { 12 18 }
+			save_scope_as = me_new_alim
+		}
+		scope:me_new_alim = {
+			add_character_modifier = me_ijaza_modifier
+			# Vanilla's bonus aptitude for the Chief Qadi (court position aptitude, cp_bonus_aptitude_value)
+			set_variable = {
+				name = bonus_aptitude_role
+				value = flag:chief_qadi
+			}
+		}
+	}
+
+	# Welcome him to my court
+	option = {
+		name = me_institutions.0021.a
+		add_prestige = minor_prestige_gain
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	# Endow a chair for him at the madrasa
+	option = {
+		name = me_institutions.0021.b
+		remove_treasury_or_gold = minor_treasury_or_gold_value
+		scope:me_madrasa_county = {
+			add_county_modifier = {
+				modifier = me_madrasa_renowned_county_modifier
+				years = 15
+			}
+		}
+		scope:me_new_alim = {
+			add_opinion = {
+				target = root
+				modifier = me_granted_ijaza_stipend_opinion
+			}
+		}
+		add_piety = minor_piety_gain
+		ai_chance = {
+			base = 50
+			modifier = {
+				add = -40
+				has_trait = greedy
+			}
+		}
+	}
+}
+
+# Seizing a waqf
+me_institutions.0022 = {
+	type = character_event
+	title = me_institutions.0022.t
+	desc = {
+		desc = me_institutions.0022.desc
+		triggered_desc = {
+			trigger = { scope:me_waqf_county = { has_county_modifier = me_madrasa_county_modifier } }
+			desc = me_institutions.0022.desc_madrasa
+		}
+	}
+	theme = stewardship
+	override_background = { reference = temple_mosque }
+	left_portrait = {
+		character = root
+		animation = personality_greedy
+	}
+	right_portrait = {
+		trigger = { exists = scope:me_chief_qadi }
+		character = scope:me_chief_qadi
+		animation = anger
+	}
+
+	immediate = {
+		if = {
+			limit = { employs_court_position = chief_qadi_court_position }
+			random_court_position_holder = {
+				type = chief_qadi_court_position
+				save_scope_as = me_chief_qadi
+			}
+		}
+		if = {
+			limit = {
+				exists = scope:me_waqf_county.var:me_waqf_founder
+				scope:me_waqf_county.var:me_waqf_founder = {
+					is_alive = yes
+					NOT = { this = root }
+				}
+			}
+			scope:me_waqf_county.var:me_waqf_founder = { save_scope_as = me_waqf_founder }
+		}
+	}
+
+	# Seize it
+	option = {
+		name = me_institutions.0022.a
+		add_treasury_or_gold = major_treasury_or_gold_value
+		add_piety = major_piety_loss
+		scope:me_waqf_county = {
+			me_remove_waqf_effect = yes
+			add_county_modifier = {
+				modifier = me_waqf_seized_county_modifier
+				years = 20
+			}
+		}
+		every_vassal = {
+			limit = { has_trait = zealous }
+			custom = me_zealous_vassals
+			add_opinion = {
+				target = root
+				modifier = me_seized_a_waqf_opinion
+			}
+		}
+		if = {
+			limit = { exists = scope:me_chief_qadi }
+			scope:me_chief_qadi = {
+				add_opinion = {
+					target = root
+					modifier = me_seized_a_waqf_opinion
+				}
+			}
+		}
+		if = {
+			limit = { exists = scope:me_waqf_founder }
+			scope:me_waqf_founder = {
+				add_opinion = {
+					target = root
+					modifier = me_seized_a_waqf_opinion
+				}
+			}
+		}
+		stress_impact = {
+			zealous = major_stress_impact_gain
+			generous = medium_stress_impact_gain
+			just = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 100
+		}
+	}
+
+	# Leave it to the pious
+	option = {
+		name = me_institutions.0022.b
+		stress_impact = {
+			greedy = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 50
+				has_trait = zealous
+			}
+		}
+	}
+}
+
+#################
+# Protected (dhimmi) communities
+
+# Riots under Pressure
+me_institutions.0030 = {
+	type = character_event
+	title = me_institutions.0030.t
+	desc = me_institutions.0030.desc
+	theme = realm
+	override_background = { reference = market }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+
+	trigger = {
+		exists = scope:me_dhimmi_county
+		scope:me_dhimmi_county = { exists = var:me_dhimmi_faith }
+	}
+
+	immediate = {
+		scope:me_dhimmi_county.var:me_dhimmi_faith = { save_scope_as = me_dhimmi_faith }
+	}
+
+	# Put down the riot
+	option = {
+		name = me_institutions.0030.a
+		scope:me_dhimmi_county = {
+			add_county_modifier = {
+				modifier = me_dhimmi_riot_county_modifier
+				years = 5
+			}
+			change_variable = {
+				name = me_dhimmi_share
+				subtract = 10
+			}
+			custom_tooltip = me_dhimmi_community_shrinks_tt
+		}
+		add_dread = minor_dread_gain
+		add_piety = minor_piety_gain
+		stress_impact = {
+			compassionate = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 50
+			modifier = {
+				add = 30
+				has_trait = zealous
+			}
+		}
+	}
+
+	# Hear their grievances
+	option = {
+		name = me_institutions.0030.b
+		scope:me_dhimmi_county = {
+			add_county_modifier = {
+				modifier = me_dhimmi_concession_county_modifier
+				years = 10
+			}
+		}
+		add_piety = minor_piety_loss
+		add_prestige = minor_prestige_gain
+		stress_impact = {
+			zealous = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 50
+			modifier = {
+				add = 30
+				has_trait = compassionate
+			}
+		}
+	}
+}
+
+# A community asks the ruler to confirm its new head
+me_institutions.0031 = {
+	type = character_event
+	title = me_institutions.0031.t
+	desc = me_institutions.0031.desc
+	theme = diplomacy
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = personality_rational
+	}
+
+	trigger = {
+		exists = scope:me_dhimmi_county
+		scope:me_dhimmi_county = { exists = var:me_dhimmi_faith }
+	}
+
+	immediate = {
+		scope:me_dhimmi_county.var:me_dhimmi_faith = { save_scope_as = me_dhimmi_faith }
+	}
+
+	# Confirm their choice
+	option = {
+		name = me_institutions.0031.a
+		scope:me_dhimmi_county = {
+			set_variable = {
+				name = me_dhimmi_confirmed
+				years = 20
+			}
+			custom_tooltip = me_dhimmi_community_holds_tt
+			add_county_modifier = {
+				modifier = me_dhimmi_concession_county_modifier
+				years = 10
+			}
+		}
+		add_prestige = minor_prestige_gain
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	# Confirm him for a fee
+	option = {
+		name = me_institutions.0031.b
+		add_treasury_or_gold = minor_treasury_or_gold_value
+		ai_chance = {
+			base = 40
+			modifier = {
+				add = 30
+				has_trait = greedy
+			}
+		}
+	}
+}
+
+#################
+# Madhhab spread
+
+# A madrasa has brought a county to its madhhab
+me_institutions.0040 = {
+	type = character_event
+	title = me_institutions.0040.t
+	desc = me_institutions.0040.desc
+	theme = faith
+	override_background = { reference = temple_mosque }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+
+	trigger = {
+		exists = scope:me_spread_county
+		exists = scope:me_old_rite
+		exists = scope:me_new_rite
+	}
+
+	# Let the new school keep the pulpit
+	option = {
+		name = me_institutions.0040.a
+		scope:me_spread_county = {
+			add_county_modifier = {
+				modifier = me_madhhab_dispute_county_modifier
+				years = 5
+			}
+		}
+		if = {
+			limit = { rite = scope:me_new_rite }
+			add_piety = minor_piety_gain
+		}
+		ai_chance = {
+			base = 50
+			modifier = {
+				add = 40
+				rite = scope:me_new_rite
+			}
+		}
+	}
+
+	# Pay the old school's teachers as well
+	option = {
+		name = me_institutions.0040.b
+		remove_treasury_or_gold = minor_treasury_or_gold_value
+		add_prestige = minor_prestige_gain
+		ai_chance = {
+			base = 30
+			modifier = {
+				add = -20
+				has_trait = greedy
+			}
+		}
+	}
+
+	# Restore the old school
+	option = {
+		name = me_institutions.0040.c
+		scope:me_spread_county = {
+			set_county_rite = scope:me_old_rite
+			set_variable = { # the madrasa leaves this county be for a generation
+				name = me_madhhab_restored
+				years = 20
+			}
+			custom_tooltip = me_madhhab_restored_tt
+		}
+		add_prestige = minor_prestige_loss
+		ai_chance = {
+			base = 0
+			modifier = {
+				add = 60
+				rite = scope:me_old_rite
+			}
+		}
+	}
+}

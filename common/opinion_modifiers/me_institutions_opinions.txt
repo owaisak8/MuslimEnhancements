@@ -1,0 +1,37 @@
+﻿# ME: Islamic institutions (events/me_institutions_events.txt)
+
+me_sidelined_the_qadis_opinion = { # Moved the courts to Siyasa
+	opinion = -20
+	decaying = yes
+	years = 10
+}
+
+me_seized_a_waqf_opinion = { # Seized a pious endowment
+	opinion = -30
+	decaying = yes
+	years = 15
+}
+
+me_endowed_a_waqf_opinion = { # Endowed a waqf
+	opinion = 10
+	decaying = yes
+	years = 10
+}
+
+me_granted_ijaza_stipend_opinion = { # Paid a scholar's stipend
+	opinion = 20
+	decaying = yes
+	years = 10
+}
+
+me_heard_my_grievance_opinion = { # Gave redress at the mazalim
+	opinion = 15
+	decaying = yes
+	years = 10
+}
+
+me_punished_me_at_mazalim_opinion = { # Punished at the mazalim
+	opinion = -25
+	decaying = yes
+	years = 10
+}

@@ -1,0 +1,43 @@
+﻿# ME: Islamic institutions (common/scripted_effects/me_institutions_effects.txt)
+
+# Yearly chance (per cent) that a funded madrasa brings its own county to its madhhab.
+# Needs scope:me_ruler (the madrasa's holder) and scope:me_madrasa_rite.
+me_madhhab_spread_own_county_chance = {
+	value = 10
+	add = me_madhhab_spread_chance_adjustments
+}
+
+# Yearly chance (per cent) that it then brings a neighbouring county of the same faith in the realm.
+me_madhhab_spread_neighbour_chance = {
+	value = 5
+	add = me_madhhab_spread_chance_adjustments
+	min = 1
+}
+
+# Shared adjustments added to the two values above
+me_madhhab_spread_chance_adjustments = {
+	value = 0
+	# The ulama run the courts: madrasa graduates fill the qadi posts
+	if = {
+		limit = { scope:me_ruler = { has_realm_law = me_judiciary_shariah_courts } }
+		add = 5
+	}
+	# The ruler's men judge: fewer posts for the madrasa's graduates
+	else_if = {
+		limit = { scope:me_ruler = { has_realm_law = me_judiciary_siyasa_courts } }
+		add = -5
+	}
+	# A Chief Qadi of the madrasa's own madhhab appoints its graduates
+	if = {
+		limit = {
+			scope:me_ruler = {
+				employs_court_position = chief_qadi_court_position
+				any_court_position_holder = {
+					type = chief_qadi_court_position
+					rite = scope:me_madrasa_rite
+				}
+			}
+		}
+		add = 5
+	}
+}

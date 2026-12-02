@@ -1,0 +1,22 @@
+﻿# ME: Islamic realm laws, shown in the My Realm window (flag = realm_law).
+# Laws are in common/laws/me_islamic_laws.txt; their effects and events are documented there.
+
+# How independent the qadi courts are of the ruler
+me_judiciary_law = {
+	default = me_judiciary_shariah_courts
+	flag = realm_law
+
+	can_have_group = {
+		me_institutions_islamic_ruler_trigger = yes
+	}
+}
+
+# How the realm treats its protected (dhimmi) communities
+me_dhimma_law = {
+	default = me_dhimma_protection
+	flag = realm_law
+
+	can_have_group = {
+		me_institutions_islamic_ruler_trigger = yes
+	}
+}

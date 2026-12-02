@@ -1,0 +1,139 @@
+﻿l_english:
+ # ME: Islamic institutions - judiciary, waqf, madrasas, dhimma and madhhab spread
+
+ ### Laws: Judiciary
+ me_judiciary_law:0 "Judiciary"
+ me_judiciary_law_singular:0 "$me_judiciary_law$"
+ me_judiciary_shariah_courts:0 "Shari'a Courts"
+ me_judiciary_shariah_courts_effects:0 "$EFFECT_LIST_BULLET$Qadis judge by the Shari'a without interference\n$EFFECT_LIST_BULLET$Madrasas spread their madhhab more often (+5% a year)\n$EFFECT_LIST_BULLET$Waqf property cannot be seized"
+ me_judiciary_mazalim_courts:0 "Mazalim Courts"
+ me_judiciary_mazalim_courts_effects:0 "$EFFECT_LIST_BULLET$Beside the qadis, you sit in the mazalim, the court of grievances against your officials\n$EFFECT_LIST_BULLET$Unlocks the #V Hold a Mazalim Session#! decision"
+ me_judiciary_siyasa_courts:0 "Siyasa Courts"
+ me_judiciary_siyasa_courts_effects:0 "$EFFECT_LIST_BULLET$Your officials judge by siyasa, your own discretionary justice, and you appoint and dismiss qadis at will\n$EFFECT_LIST_BULLET$Madrasas spread their madhhab less often (-5% a year)\n$EFFECT_LIST_BULLET$Unlocks the #V Seize a Waqf#! decision\n$EFFECT_LIST_BULLET$Adopting it angers the ulama"
+ me_judiciary_cooldown_tt:0 "The judiciary was not changed in the last 10 years"
+
+ ### Laws: Dhimma
+ me_dhimma_law:0 "Dhimma"
+ me_dhimma_law_singular:0 "$me_dhimma_law$"
+ me_dhimma_protection:0 "Protection"
+ me_dhimma_protection_effects:0 "$EFFECT_LIST_BULLET$Protected communities keep their worship and pay the jizya\n$EFFECT_LIST_BULLET$Protected communities shrink by 2% a year"
+ me_dhimma_autonomy:0 "Communal Autonomy"
+ me_dhimma_autonomy_effects:0 "$EFFECT_LIST_BULLET$Communities run their own affairs under heads you confirm: catholicos, exilarch or mobad\n$EFFECT_LIST_BULLET$Protected communities shrink by 1% a year\n$EFFECT_LIST_BULLET$Communities may ask you to confirm a new head"
+ me_dhimma_pressure:0 "Pressure"
+ me_dhimma_pressure_effects:0 "$EFFECT_LIST_BULLET$The distinguishing rules are enforced and conversion is pressed\n$EFFECT_LIST_BULLET$Protected communities shrink by 4% a year\n$EFFECT_LIST_BULLET$Counties with large communities suffer tension and may riot"
+
+ ### Decisions
+ me_zealous_vassals:0 "Zealous vassals"
+
+ me_endow_waqf_decision:0 "Endow a Waqf"
+ me_endow_waqf_decision_desc:0 "A waqf sets land and shops aside for ever, before a qadi, for a pious purpose: a mosque, a fountain, a hospital, a school. The endowed lands leave the tax rolls, but their income keeps the community's institutions for generations."
+ me_endow_waqf_decision_tooltip:0 "Endow a waqf in one of your counties"
+ me_endow_waqf_decision_confirm:0 "Seal the endowment deed"
+ me_endow_waqf_decision_no_county:0 "You hold a Muslim county without a waqf"
+ me_endow_waqf_decision_toast:0 "A Waqf Endowed"
+
+ me_found_madrasa_decision_tooltip:0 "Found a madrasa on one of your waqfs"
+ me_found_madrasa_decision_confirm:0 "Found the madrasa"
+ me_found_madrasa_decision_no_county:0 "You hold a Muslim county with a waqf and no madrasa"
+ me_found_madrasa_decision_effect_tt:0 "While its waqf lasts, the madrasa may each year:\n$EFFECT_LIST_BULLET$Bring its county, and then neighbouring counties of your faith, to the madhhab it teaches\n$EFFECT_LIST_BULLET$Graduate a scholar with an ijaza, an able Chief Qadi"
+
+ me_hold_mazalim_session_decision:0 "Hold a Mazalim Session"
+ me_hold_mazalim_session_decision_desc:0 "In the mazalim the ruler himself hears complaints against his officials, as the Abbasid caliphs, Ibn Tulun and the Fatimids did, and as al-Mawardi set down in his Ordinances of Government."
+ me_hold_mazalim_session_decision_tooltip:0 "Hear grievances against your officials"
+ me_hold_mazalim_session_decision_effect_tt:0 "A petitioner comes before you"
+
+ me_seize_waqf_decision:0 "Seize a Waqf"
+ me_seize_waqf_decision_desc:0 "An endowment is meant to be for ever, but many a ruler in need has found a jurist to declare one void, or simply taken its lands."
+ me_seize_waqf_decision_tooltip:0 "Take a waqf's lands for the treasury"
+ me_seize_waqf_decision_confirm:0 "Send the officials"
+
+ ### Event tooltips
+ me_flavour.0002.a.tt:0 "The madrasa teaches your madhhab and will spread it"
+ me_flavour.0002.b.tt:0 "The madrasa teaches every school, so it will not spread any one madhhab"
+ me_dhimmi_community_shrinks_tt:0 "The protected community shrinks by 10%"
+ me_dhimmi_community_holds_tt:0 "The protected community will not shrink for 20 years"
+ me_madhhab_restored_tt:0 "No madrasa will change this county's madhhab for 20 years"
+
+ ### County and character modifiers
+ me_waqf_county_modifier:0 "Waqf"
+ me_waqf_county_modifier_desc:0 "Lands and shops endowed for ever to keep a mosque, school and fountain. They pay no tax, but the people bless the founder."
+ me_waqf_seized_county_modifier:0 "Seized Waqf"
+ me_waqf_seized_county_modifier_desc:0 "The ruler took the endowment's lands, and the people have not forgotten."
+ me_madrasa_renowned_county_modifier:0 "Renowned Teacher"
+ me_madrasa_renowned_county_modifier_desc:0 "A famed scholar teaches at the madrasa, and students come from far away to hear him."
+ me_ijaza_modifier:0 "Ijaza"
+ me_ijaza_modifier_desc:0 "This scholar holds an ijaza, a licence from his teachers to teach what he learned from them."
+ me_mazalim_justice_county_modifier:0 "Redress at the Mazalim"
+ me_mazalim_justice_county_modifier_desc:0 "The ruler punished an official who wronged the people."
+ me_mazalim_injustice_county_modifier:0 "Denied at the Mazalim"
+ me_mazalim_injustice_county_modifier_desc:0 "The ruler took his official's side against the people."
+ me_ulama_estranged_modifier:0 "Estranged Ulama"
+ me_ulama_estranged_modifier_desc:0 "The ulama will not serve a ruler who took the courts from the qadis."
+ me_ulama_reconciled_modifier:0 "Reconciled Ulama"
+ me_ulama_reconciled_modifier_desc:0 "The ulama welcome the return of the qadis' courts."
+ me_dhimmi_community_large_modifier:0 "Large Protected Community"
+ me_dhimmi_community_large_modifier_desc:0 "Many here are dhimmis, protected non-Muslims who pay the jizya."
+ me_dhimmi_community_small_modifier:0 "Protected Community"
+ me_dhimmi_community_small_modifier_desc:0 "Some here are dhimmis, protected non-Muslims who pay the jizya."
+ me_dhimmi_pressure_tension_modifier:0 "Communal Tension"
+ me_dhimmi_pressure_tension_modifier_desc:0 "The pressure on the large protected community here breeds unrest."
+ me_dhimmi_riot_county_modifier:0 "Communal Riots"
+ me_dhimmi_riot_county_modifier_desc:0 "Riots between Muslims and the protected community were put down by force."
+ me_dhimmi_concession_county_modifier:0 "Communal Peace"
+ me_dhimmi_concession_county_modifier_desc:0 "The ruler heard the protected community and kept the peace."
+ me_madhhab_dispute_county_modifier:0 "Madhhab Dispute"
+ me_madhhab_dispute_county_modifier_desc:0 "The ulama of the old school dispute the new school's hold on the mosque and the courts."
+
+ ### Opinion modifiers
+ me_sidelined_the_qadis_opinion:0 "Sidelined the Qadis"
+ me_seized_a_waqf_opinion:0 "Seized a Waqf"
+ me_endowed_a_waqf_opinion:0 "Endowed a Waqf"
+ me_granted_ijaza_stipend_opinion:0 "Endowed My Chair"
+ me_heard_my_grievance_opinion:0 "Upheld Me at the Mazalim"
+ me_punished_me_at_mazalim_opinion:0 "Punished Me at the Mazalim"
+
+ ### Events
+ me_institutions.0001.t:0 "The Qadis Sidelined"
+ me_institutions.0001.desc:0 "My officials now judge by siyasa, my own justice, and the qadis are left with marriage, inheritance and the endowments. In the mosques the ulama say that a ruler who sets his will above the Shari'a has forgotten whose law it is."
+ me_institutions.0001.desc_qadi:0 "\n\n[me_chief_qadi.GetShortUIName|U], my Chief Qadi, has come to tell me that he will not put his seal to judgements he did not make."
+ me_institutions.0001.a:0 "My officials will judge. The qadis may keep to their mosques."
+ me_institutions.0001.b:0 "Endow their mosques and colleges, and let them grumble."
+
+ me_institutions.0002.t:0 "The Qadis Restored"
+ me_institutions.0002.desc:0 "The qadis sit in their courts again, and the ulama who had turned their backs on me now pray for me from the minbar."
+ me_institutions.0002.a:0 "The law belongs to God."
+
+ me_institutions.0010.t:0 "The Mazalim"
+ me_institutions.0010.desc_official:0 "The court of grievances is open, and a man from [me_mazalim_county.GetNameNoTier] has walked for days to stand before me. He says that [me_official.GetShortUIName], who collects in my name, took his harvest and his land as well as the tax. [me_official.GetShortUIName|U] says that the man owed it all."
+ me_institutions.0010.desc_generic:0 "The court of grievances is open, and a man from [me_mazalim_county.GetNameNoTier] has walked for days to stand before me. He says that my tax collector took his harvest and his land as well as the tax. The collector says that the man owed it all."
+ me_institutions.0010.a:0 "Give him back what was taken, and punish the official."
+ me_institutions.0010.b:0 "The official acted within his rights."
+ me_institutions.0010.c:0 "This is a matter for the qadi."
+
+ me_institutions.0021.t:0 "An Ijaza"
+ me_institutions.0021.desc:0 "[me_new_alim.GetShortUIName|U] has studied at the madrasa of [me_madrasa_county.GetNameNoTier] for twelve years, and his teachers have written out his ijaza: his licence to teach the law and the hadith as they taught them to him. He has come to my court to seek my favour."
+ me_institutions.0021.desc_qadi:0 "\n\nMy court has no Chief Qadi, and he would make an able one."
+ me_institutions.0021.a:0 "Welcome to my court."
+ me_institutions.0021.b:0 "I will endow a chair for you at the madrasa."
+
+ me_institutions.0022.t:0 "Seizing the Waqf"
+ me_institutions.0022.desc:0 "The endowment deed of [me_waqf_county.GetNameNoTier] says that its lands are given to God for ever. My treasurer says that God would not mind lending them to a ruler in need, and he has found a jurist who agrees."
+ me_institutions.0022.desc_madrasa:0 "\n\nIts income keeps the madrasa there. Without it the teachers will go unpaid."
+ me_institutions.0022.a:0 "Seize it."
+ me_institutions.0022.b:0 "No. Leave it to the pious."
+
+ me_institutions.0030.t:0 "Riots in [me_dhimmi_county.GetNameNoTier]"
+ me_institutions.0030.desc:0 "My new rules for the [me_dhimmi_faith.GetAdherentNamePlural] of [me_dhimmi_county.GetNameNoTier] were read out in the market, and the crowd went from jeering to stones. Now a house of worship has burned, the community's elders have shut themselves in their quarter, and my governor asks what I want done."
+ me_institutions.0030.a:0 "Put down the riot, and let the rules stand."
+ me_institutions.0030.b:0 "Hear the elders' grievances."
+
+ me_institutions.0031.t:0 "A New Head for the [me_dhimmi_faith.GetAdherentNamePlural]"
+ me_institutions.0031.desc:0 "The [me_dhimmi_faith.GetAdherentNamePlural] of [me_dhimmi_county.GetNameNoTier] have chosen a new head for their community, and his envoys ask for my diploma confirming him, as the caliphs confirmed the catholicos and the exilarch in Baghdad."
+ me_institutions.0031.a:0 "Confirm their choice."
+ me_institutions.0031.b:0 "Confirm him, for the customary fee."
+
+ me_institutions.0040.t:0 "A Dispute over the Madhhab"
+ me_institutions.0040.desc:0 "The graduates of the madrasa of [me_source_madrasa.GetNameNoTier] now hold the qadi's seat and the pulpit in [me_spread_county.GetNameNoTier], and the town follows the [me_new_rite.GetName]. The [me_old_rite.GetName] ulama who held them before say that they were pushed out by money and favour, not by learning."
+ me_institutions.0040.a:0 "The better scholars won."
+ me_institutions.0040.b:0 "Pay the old school's teachers as well."
+ me_institutions.0040.c:0 "Give the old school back its pulpit."

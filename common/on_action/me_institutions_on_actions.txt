@@ -1,0 +1,75 @@
+﻿# ME: Islamic institutions (common/scripted_effects/me_institutions_effects.txt)
+
+yearly_playable_pulse = {
+	on_actions = { me_institutions_yearly_pulse }
+}
+
+on_county_faith_change = {
+	on_actions = { me_institutions_county_faith_change }
+}
+
+on_game_start = {
+	on_actions = { me_institutions_game_start }
+}
+
+# Root is a playable character
+me_institutions_yearly_pulse = {
+	effect = {
+		me_institutions_yearly_pulse_effect = yes
+	}
+}
+
+# Root is the county; scope:old_faith is its former faith
+me_institutions_county_faith_change = {
+	effect = {
+		if = {
+			limit = { faith.religion = religion:islam_religion }
+			# Converted to Islam from another religion: the old faith lives on as a protected community
+			if = {
+				limit = {
+					exists = scope:old_faith
+					NOT = { scope:old_faith.religion = religion:islam_religion }
+				}
+				holder ?= { save_scope_as = me_ruler }
+				me_dhimmi_create_community_effect = {
+					FAITH = scope:old_faith
+					SHARE = 40
+				}
+			}
+		}
+		else = {
+			# Left Islam: no more dhimma, waqf or madrasa
+			if = {
+				limit = { exists = var:me_dhimmi_share }
+				me_dhimmi_clear_community_effect = yes
+			}
+			me_remove_islamic_institutions_effect = yes
+		}
+	}
+}
+
+# At the start, a Muslim county next to a county of another religion keeps a small community of that faith.
+# This is an approximation: CK3 gives each county one faith, and there are no per-county figures to go on.
+me_institutions_game_start = {
+	effect = {
+		every_county = {
+			limit = {
+				faith.religion = religion:islam_religion
+				any_neighboring_county = {
+					NOT = { faith.religion = religion:islam_religion }
+				}
+			}
+			random_neighboring_county = {
+				limit = {
+					NOT = { faith.religion = religion:islam_religion }
+				}
+				faith = { save_temporary_scope_as = me_seed_faith }
+			}
+			holder ?= { save_temporary_scope_as = me_ruler }
+			me_dhimmi_create_community_effect = {
+				FAITH = scope:me_seed_faith
+				SHARE = 20
+			}
+		}
+	}
+}

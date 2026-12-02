@@ -1,0 +1,310 @@
+﻿# ME: Islamic institutions - judiciary, waqf, madrasas, dhimma and madhhab spread
+# (triggers: common/scripted_triggers/me_institutions_triggers.txt, events: events/me_institutions_events.txt)
+
+#################
+# Judiciary
+
+me_judiciary_set_cooldown_effect = {
+	set_variable = {
+		name = me_judiciary_cooldown
+		years = 10
+	}
+}
+
+#################
+# Waqf and madrasas
+
+# County scope, scope:me_founder = the endowing ruler
+me_endow_waqf_effect = {
+	add_county_modifier = me_waqf_county_modifier
+	set_variable = {
+		name = me_waqf_founder
+		value = scope:me_founder
+	}
+	set_variable = {
+		name = me_waqf_rite
+		value = scope:me_founder.rite
+	}
+}
+
+# County scope, scope:me_founder = the founding ruler
+me_found_madrasa_effect = {
+	add_county_modifier = me_madrasa_county_modifier
+	set_variable = {
+		name = me_madrasa_rite
+		value = scope:me_founder.rite
+	}
+}
+
+# County scope: removes the waqf (and a madrasa's funding with it)
+me_remove_waqf_effect = {
+	remove_county_modifier = me_waqf_county_modifier
+	remove_variable = me_waqf_founder
+	remove_variable = me_waqf_rite
+}
+
+# County scope: a county that has left Islam loses its waqf and madrasa
+me_remove_islamic_institutions_effect = {
+	if = {
+		limit = { has_county_modifier = me_waqf_county_modifier }
+		me_remove_waqf_effect = yes
+	}
+	if = {
+		limit = { has_county_modifier = me_madrasa_county_modifier }
+		remove_county_modifier = me_madrasa_county_modifier
+	}
+	remove_variable = me_madrasa_rite
+}
+
+#################
+# Protected (dhimmi) communities
+# A county keeps var:me_dhimmi_faith (the community's faith) and var:me_dhimmi_share (its share in per cent, 1-100).
+# Communities form when a county converts to Islam, shrink every year at a rate set by the dhimma law, and vanish
+# when the share reaches 0 or the county leaves Islam.
+
+# County scope
+me_dhimmi_create_community_effect = {
+	set_variable = {
+		name = me_dhimmi_faith
+		value = $FAITH$
+	}
+	set_variable = {
+		name = me_dhimmi_share
+		value = $SHARE$
+	}
+	me_dhimmi_update_county_modifiers_effect = yes
+}
+
+# County scope
+me_dhimmi_clear_community_effect = {
+	remove_variable = me_dhimmi_faith
+	remove_variable = me_dhimmi_share
+	remove_variable = me_dhimmi_confirmed
+	remove_county_modifier = me_dhimmi_community_large_modifier
+	remove_county_modifier = me_dhimmi_community_small_modifier
+	remove_county_modifier = me_dhimmi_pressure_tension_modifier
+}
+
+# County scope, scope:me_ruler = the county's holder
+me_dhimmi_update_county_modifiers_effect = {
+	remove_county_modifier = me_dhimmi_community_large_modifier
+	remove_county_modifier = me_dhimmi_community_small_modifier
+	remove_county_modifier = me_dhimmi_pressure_tension_modifier
+	if = {
+		limit = { me_county_has_dhimmi_community_trigger = { SHARE = 25 } }
+		add_county_modifier = me_dhimmi_community_large_modifier
+		if = {
+			limit = {
+				exists = scope:me_ruler
+				me_dhimma_policy_is_trigger = { RULER = scope:me_ruler LAW = me_dhimma_pressure DEFAULT = no }
+			}
+			add_county_modifier = me_dhimmi_pressure_tension_modifier
+		}
+	}
+	else_if = {
+		limit = { me_county_has_dhimmi_community_trigger = { SHARE = 1 } }
+		add_county_modifier = me_dhimmi_community_small_modifier
+	}
+}
+
+# County scope, scope:me_ruler = the county's holder. Run once a year from the holder's yearly pulse.
+me_dhimmi_yearly_county_effect = {
+	if = {
+		limit = { NOT = { faith.religion = religion:islam_religion } }
+		me_dhimmi_clear_community_effect = yes
+	}
+	else = {
+		# A community whose leader was confirmed under Autonomy holds steady for a time
+		if = {
+			limit = { NOT = { has_variable = me_dhimmi_confirmed } }
+			if = {
+				limit = { me_dhimma_policy_is_trigger = { RULER = scope:me_ruler LAW = me_dhimma_pressure DEFAULT = no } }
+				change_variable = { name = me_dhimmi_share subtract = 4 }
+			}
+			else_if = {
+				limit = { me_dhimma_policy_is_trigger = { RULER = scope:me_ruler LAW = me_dhimma_autonomy DEFAULT = no } }
+				change_variable = { name = me_dhimmi_share subtract = 1 }
+			}
+			else = {
+				change_variable = { name = me_dhimmi_share subtract = 2 }
+			}
+		}
+		if = {
+			limit = { var:me_dhimmi_share <= 0 }
+			me_dhimmi_clear_community_effect = yes
+		}
+		else = {
+			me_dhimmi_update_county_modifiers_effect = yes
+		}
+	}
+}
+
+#################
+# Madhhab spread
+# A funded madrasa (waqf + madrasa) teaches the rite (madhhab or branch) of the ruler who founded it. Each year it may
+# bring its own county to that rite; once its county follows it, it may bring a neighbouring county of the same faith
+# in the realm. Only rites of the county's own faith are ever set, so a madrasa never changes a county's faith.
+
+# The yearly chances are in common/script_values/me_institutions_values.txt
+
+# County scope (the county that converts); scope:me_madrasa_county and scope:me_madrasa_rite must be set
+me_madhhab_convert_county_effect = {
+	save_scope_as = me_spread_county
+	rite = { save_scope_as = me_old_rite }
+	scope:me_madrasa_rite = { save_scope_as = me_new_rite }
+	scope:me_madrasa_county = { save_scope_as = me_source_madrasa }
+	set_county_rite = scope:me_new_rite
+	holder ?= {
+		trigger_event = me_institutions.0040
+	}
+}
+
+# Character scope (a Muslim ruler); run once a year
+me_madhhab_yearly_spread_effect = {
+	every_held_county = {
+		limit = {
+			me_county_has_funded_madrasa_trigger = yes
+			exists = var:me_madrasa_rite
+		}
+		save_temporary_scope_as = me_madrasa_county
+		var:me_madrasa_rite = { save_temporary_scope_as = me_madrasa_rite }
+		if = {
+			# The madrasa's own county first
+			limit = {
+				scope:me_madrasa_rite.faith = scope:me_madrasa_county.faith
+				NOT = { scope:me_madrasa_county.rite = scope:me_madrasa_rite }
+				NOT = { scope:me_madrasa_county = { has_variable = me_madhhab_restored } }
+			}
+			random = {
+				chance = me_madhhab_spread_own_county_chance
+				scope:me_madrasa_county = { me_madhhab_convert_county_effect = yes }
+			}
+		}
+		else_if = {
+			# Then one neighbouring county of the same faith in the realm
+			limit = {
+				scope:me_madrasa_county.rite = scope:me_madrasa_rite
+				any_neighboring_county = {
+					faith = scope:me_madrasa_rite.faith
+					NOT = { rite = scope:me_madrasa_rite }
+					NOT = { has_variable = me_madhhab_restored }
+					holder ?= {
+						OR = {
+							this = scope:me_ruler
+							target_is_liege_or_above = scope:me_ruler
+							this = scope:me_ruler.top_liege
+							target_is_liege_or_above = scope:me_ruler.top_liege
+						}
+					}
+				}
+			}
+			random = {
+				chance = me_madhhab_spread_neighbour_chance
+				random_neighboring_county = {
+					limit = {
+						faith = scope:me_madrasa_rite.faith
+						NOT = { rite = scope:me_madrasa_rite }
+						NOT = { has_variable = me_madhhab_restored }
+						holder ?= {
+							OR = {
+								this = scope:me_ruler
+								target_is_liege_or_above = scope:me_ruler
+								this = scope:me_ruler.top_liege
+								target_is_liege_or_above = scope:me_ruler.top_liege
+							}
+						}
+					}
+					me_madhhab_convert_county_effect = yes
+				}
+			}
+		}
+	}
+}
+
+#################
+# Yearly pulse - root is a playable character (common/on_action/me_institutions_on_actions.txt)
+
+me_institutions_yearly_pulse_effect = {
+	save_scope_as = me_ruler
+
+	# Protected communities in the ruler's own counties
+	every_held_county = {
+		limit = { exists = var:me_dhimmi_share }
+		me_dhimmi_yearly_county_effect = yes
+	}
+
+	if = {
+		limit = {
+			faith.religion = religion:islam_religion
+			is_available_adult = yes
+		}
+		# Madrasas spread their madhhab
+		me_madhhab_yearly_spread_effect = yes
+
+		# A student of one of the ruler's madrasas earns his ijaza
+		if = {
+			limit = {
+				any_held_county = { me_county_has_funded_madrasa_trigger = yes }
+			}
+			random = {
+				chance = 8
+				modifier = {
+					add = 8
+					any_held_county = {
+						count >= 2
+						me_county_has_funded_madrasa_trigger = yes
+					}
+				}
+				modifier = {
+					add = 8
+					any_held_county = {
+						count >= 3
+						me_county_has_funded_madrasa_trigger = yes
+					}
+				}
+				random_held_county = {
+					limit = { me_county_has_funded_madrasa_trigger = yes }
+					save_scope_as = me_madrasa_county
+				}
+				trigger_event = me_institutions.0021
+			}
+		}
+
+		# Riots where Pressure meets a large community
+		if = {
+			limit = {
+				me_dhimma_policy_is_trigger = { RULER = root LAW = me_dhimma_pressure DEFAULT = no }
+				any_held_county = { me_county_has_dhimmi_community_trigger = { SHARE = 25 } }
+			}
+			random = {
+				chance = 15
+				random_held_county = {
+					limit = { me_county_has_dhimmi_community_trigger = { SHARE = 25 } }
+					save_scope_as = me_dhimmi_county
+				}
+				trigger_event = me_institutions.0030
+			}
+		}
+		# Community leaders seek confirmation under Autonomy
+		else_if = {
+			limit = {
+				me_dhimma_policy_is_trigger = { RULER = root LAW = me_dhimma_autonomy DEFAULT = no }
+				any_held_county = {
+					me_county_has_dhimmi_community_trigger = { SHARE = 10 }
+					NOT = { has_variable = me_dhimmi_confirmed }
+				}
+			}
+			random = {
+				chance = 10
+				random_held_county = {
+					limit = {
+						me_county_has_dhimmi_community_trigger = { SHARE = 10 }
+						NOT = { has_variable = me_dhimmi_confirmed }
+					}
+					save_scope_as = me_dhimmi_county
+				}
+				trigger_event = me_institutions.0031
+			}
+		}
+	}
+}
