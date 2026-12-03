@@ -39,37 +39,37 @@
  dynn_banu_thaqif:0 "ath-Thaqafi"
  dynn_me_lakhmid:0 "al-Lakhami"
  dynn_me_al_bakri:0 "al-Bakri"
- dynn_me_ar_rabii:0 "ar-Rabi'i"
+ dynn_me_ar_rabii:0 "ar-Rabii" # ar-Rabi'i
  dynn_me_al_hanafi:0 "al-Hanafi"
  dynn_me_al_masruqi:0 "al-Masruqi"
  dynn_me_banu_damrah:0 "ad-Damrawi" # aḍ-Ḍamrawi
  dynn_me_al_Khawlani:0 "al-Khawlani"
  dynn_me_al_Ghafiqi:0 "al-Ghafiqi"
- dynn_me_al_Quda_i:0 "al-Qudā'i" # al-Quḍā'i
+ dynn_me_al_Quda_i:0 "al-Qudai" # al-Quḍā'i
  dynn_me_al_Munqidhi:0 "al-Munqidhi"
  dynn_me_al_Hawazini:0 "al-Hawazini"
  
  #Arabic Dynasties
  dynn_banu_numayr:0 "an-Numayri"
- dynn_me_an_Nakha_i:0 "an-Nakha'i"
+ dynn_me_an_Nakha_i:0 "an-Nakhai" # an-Nakha'i
  dynn_me_ghanawi:0 "al-Ghanawi"
  dynn_me_karrami:0 "al-Karrami"
  dynn_me_mudhhaj:0 "al-Mudhhaji" # al-Mudhḥaji
  dynn_me_jarashi:0 "al-Jarashi"
  dynn_me_fadlanid:0 "al-Fadlani" # al-Faḍlani
- dynn_me_sulaymanid:0 "Sūlaymānid"
+ dynn_me_sulaymanid:0 "Sulaymanid" # Sūlaymānid
  dynn_me_harithi:0 "al-Harithi"
  dynn_me_murrid:0 "al-Murri"
  dynn_me_uthmanid:0 "al-Uthmani"
  dynn_me_jahhafid:0 "al-Jahhafi"
  dynn_me_al_farisi:0 "al-Farisi"
  dynn_me_al_iqbali:0 "al-Iqbali"
- dynn_me_al_madharai:0 "al-Madhara'i"
- dynn_me_al_taifi:0 "at-Ta'ifi"
+ dynn_me_al_madharai:0 "al-Madharai" # al-Madhara'i
+ dynn_me_al_taifi:0 "at-Taifi" # at-Ta'ifi
  dynn_me_al_arslani:0 "al-Arslani"
  dynn_me_al_Jayshani:0 "al-Jayshani"
  dynn_me_al_Hawshabi:0 "al-Hawshabi"
- dynn_me_al_Jufi:0 "al-Ju'fi"
+ dynn_me_al_Jufi:0 "al-Jufi" # al-Ju'fi
  dynn_me_al_Harrami:0 "al-Harrami"
  dynn_me_al_Haythami:0 "al-Haythami"
  dynn_me_Jarjisid:0 "Jarjisid"
@@ -77,22 +77,22 @@
  dynn_me_al_Hudhaqi:0 "al-Hudhaqi"
  dynn_me_as_Sinani:0 "as-Sinani"
  dynn_me_al_Ansari:0 "al-Ansari"
- dynn_me_al_Khazai:0 "al-Khaza'i"
+ dynn_me_al_Khazai:0 "al-Khazai" # al-Khaza'i
  dynn_me_an_Nuwayri:0 "an-Nuwayri"
  dynn_me_az_Zanjili:0 "az-Zanjili"
  
  #Ahl Quraysh
- dynn_me_qurashi:0 "al-Qurashī"
- dynn_me_banu_hashim:0 "al-Hāshimī" # Hashimid
+ dynn_me_qurashi:0 "al-Qurashi" # al-Qurashī
+ dynn_me_banu_hashim:0 "al-Hashimi" # Hashimid
  dynn_me_banu_adi:0 "al-Adawi"
- dynn_me_banu_taym:0 "at-Taymī"
- dynn_me_banu_abd_shams:0 "al-'Abshamī"
- dynn_me_banu_makhzum:0 "al-Makhzumī"
+ dynn_me_banu_taym:0 "at-Taymi" # at-Taymī
+ dynn_me_banu_abd_shams:0 "al-Abshami" # al-'Abshamī
+ dynn_me_banu_makhzum:0 "al-Makhzumi" # al-Makhzumī
  dynn_me_anfid:0 "Anfid" # Named Anfid and not al-Anfi to be similar to Umayyad
- dynn_me_al_zaydi:0 "az-Zaydī"
- dynn_me_ba_alawi:0 "Ba'Alawi"
+ dynn_me_al_zaydi:0 "az-Zaydi" # az-Zaydī
+ dynn_me_ba_alawi:0 "BaAlawi" # Ba'Alawi
  dynn_me_as_sufi:0 "as-Sufi"
- dynn_me_tabatabaid:0 "at-Tabataba'i"
+ dynn_me_tabatabaid:0 "at-Tabatabai" # at-Tabataba'i
  dynn_me_rahilid:0 "ar-Rahili"
  dynn_me_munabbihid:0 "al-Munabbihi"
  dynn_me_al_ashtari:0 "al-Ashtari"
@@ -100,14 +100,14 @@
  #North African Dynasties
  dynn_me_khazarids:0 "Khazarid"
  dynn_me_khazrunids:0 "Khazrunid"
- dynn_me_atiyyids:0 "'Atiyyid"
+ dynn_me_atiyyids:0 "Atiyyid" # 'Atiyyid
  dynn_al_Miknasi:0 "al-Miknasi"
  dynn_khazrunid:0 "Khazrunid"
  dynn_mazyadid:0 "Mazyadid"
  dynn_nefusa_ayyubid:0 "Ayyubid"
- dynn_al_djanawuni:0 "al-Djanāwunī"
+ dynn_al_djanawuni:0 "al-Djanawuni" # al-Djanāwunī
  dynn_nefusa_ilyasid:0 "Ilyasid"
- dynn_al_irdjani:0 "al-Irdjānī"
+ dynn_al_irdjani:0 "al-Irdjani" # al-Irdjānī
  dynn_saghirid:0 "Saghirid"
  dynn_me_zirid_pre:0 "Takalata"
  dynn_me_majkasa:0 "Majkasid"
@@ -118,7 +118,7 @@
  dynn_me_ibn_ziyad:0 "Ziyadid"
  dynn_me_mawatid:0 "Mawatid"
  dynn_me_zenata:0 "Zenata"
- dynn_me_yarnayanid:0 "Yarnayānid"
+ dynn_me_yarnayanid:0 "Yarnayanid" # Yarnayānid
  dynn_me_sindid:0 "Sindid"
  dynn_me_maghilid:0 "Maghilid"
  dynn_me_sadinid:0 "Sadinid"
@@ -131,7 +131,7 @@
  dynn_me_al_Aswadi:0 "al-Aswadi"
  
  #Historical Misc. Fixes
- dynn_me_Banu_Abbad:0 "Banū 'Abbād"
+ dynn_me_Banu_Abbad:0 "Banu Abbad" # Banū 'Abbād
  dynn_Sawda:0 "Chudasama"
  
  #Iranic Dynasties
@@ -160,7 +160,7 @@
  dynn_me_buhmid:0 "Buhmid"
  dynn_me_balbardid:0 "Balbardid"
  dynn_me_Aibakid:0 "Aibakid"
- dynn_me_Ta_izzid:0 "Ta'izzid"
+ dynn_me_Ta_izzid:0 "Taizzid" # Ta'izzid
  
  #Indo-Aryan dynasties
  dynn_me_aymaqid:0 "Aymaqid"
@@ -174,27 +174,27 @@
 
  #Minor emirs
  dynn_me_saraqusi:0 "as-Saraqusi"
- dynn_me_habashi:0 "al-Habashī" # al-Ḥabashī
- dynn_me_khinzir:0 "al-Khinzīrī"
+ dynn_me_habashi:0 "al-Habashi" # al-Ḥabashī
+ dynn_me_khinzir:0 "al-Khinziri" # al-Khinzīrī
  dynn_me_balawi:0 "al-Balawi"
  dynn_me_ad_dayf:0 "ad-Dayf" # aḍ-Ḍayf
  dynn_me_qurhubi:0 "al-Qurhubi"
- dynn_me_jafarid:0 "al-Ja'fari"
+ dynn_me_jafarid:0 "al-Jafari" # al-Ja'fari
  dynn_me_alid:0 "Alid"
- dynn_me_yaishid:0 "Ya'ishid"
+ dynn_me_yaishid:0 "Yaishid" # Ya'ishid
  dynn_me_hammudid:0 "Hammudid"
- dynn_me_babaid:0 "al-Ba'ba'i"
+ dynn_me_babaid:0 "al-Babai" # al-Ba'ba'i
  
  #Taifa emirs
- dynn_me_al_Abbadi:0 "al-'Abbādi"
- dynn_me_maklatid:0 "Maklātid"
+ dynn_me_al_Abbadi:0 "al-Abbadi" # al-'Abbādi
+ dynn_me_maklatid:0 "Maklatid" # Maklātid
  
  #Bari emirs
  dynn_me_al_barbari:0 "al-Barbari"
- dynn_me_sallamid:0 "Sallāmid"
+ dynn_me_sallamid:0 "Sallamid" # Sallāmid
  
  #Poets
- dynn_me_bashari:0 "al-Basha'ri"
+ dynn_me_bashari:0 "al-Bashari" # al-Basha'ri
 
  ## Himyarite Dynasties ##
  dynn_me_himyarid:0 "Himyarid"
@@ -202,8 +202,8 @@
  dynn_me_raydanid:0 "Raydanid"
  dynn_me_yasirid:0 "Yasirid"
  dynn_me_bakilid:0 "Bakilid"
- dynn_me_maahirid:0 "Ma'ahirid"
- dynn_me_batid:0 "Bati'id"
+ dynn_me_maahirid:0 "Maahirid" # Ma'ahirid
+ dynn_me_batid:0 "Batiid" # Bati'id
  dynn_me_jartid:0 "Jartid"
  dynn_me_hamdanid_himyar:0 "Hamdanid"
  
@@ -249,17 +249,17 @@
  dynn_al_Halabi:0 "al-Halabi"
  dynn_al_Afrini:0 "al-Afrini"
  dynn_al_Ifrini:0 "al-Ifrini"
- dynn_al_A_zazi:0 "al-A'zazi"
+ dynn_al_A_zazi:0 "al-Azazi" # al-A'zazi
  dynn_al_Manbiji:0 "al-Manbiji"
- dynn_al_Buza_i:0 "al-Buza'i"
- dynn_al_Biza_i:0 "al-Biza'i"
+ dynn_al_Buza_i:0 "al-Buzai" # al-Buza'i
+ dynn_al_Biza_i:0 "al-Bizai" # al-Biza'i
  dynn_al_Khunasiri:0 "al-Khunasiri"
  dynn_ar_Rusafi:0 "ar-Rusafi"
  dynn_al_Qinnasrini:0 "al-Qinnasrini"
  dynn_al_Artahi:0 "al-Artahi"
  dynn_ar_Ruhawi:0 "ar-Ruhawi"
  dynn_as_Samsadi:0 "as-Samsadi"
- dynn_al_Mar_ashi:0 "al-Mar'ashi"
+ dynn_al_Mar_ashi:0 "al-Marashi" # al-Mar'ashi
  dynn_al_Aintabi:0 "al-Aintabi"
  dynn_al_Jarabulusi:0 "al-Jarabulusi"
  dynn_al_Himsi:0 "al-Himsi"
@@ -285,8 +285,8 @@
  dynn_ad_Dimashqi:0 "ad-Dimashqi"
  dynn_an_Nawawi:0 "an-Nawawi"
  dynn_ad_Darayyawi:0 "ad-Darayyawi"
- dynn_al_Izra_i:0 "al-Izra'i"
- dynn_al_Ba_labakki:0 "al-Ba'labakki"
+ dynn_al_Izra_i:0 "al-Izrai" # al-Izra'i
+ dynn_al_Ba_labakki:0 "al-Balabakki" # al-Ba'labakki
  dynn_al_Anjari:0 "al-Anjari"
  dynn_al_Hawrani:0 "al-Hawrani"
  dynn_al_Busrawi:0 "al-Busrawi"
@@ -297,12 +297,12 @@
  dynn_as_Sukhni:0 "as-Sukhni"
  dynn_ar_Rummani:0 "ar-Rummani"
  dynn_al_Iraqi:0 "al-Iraqi"
- dynn_as_Samarra_i:0 "as-Samarra'i"
+ dynn_as_Samarra_i:0 "as-Samarrai" # as-Samarra'i
  dynn_al_Baladi:0 "al-Baladi"
- dynn_al_Ma_shuqi:0 "al-Ma'shuqi"
+ dynn_al_Ma_shuqi:0 "al-Mashuqi" # al-Ma'shuqi
  dynn_al_Hulwani:0 "al-Hulwani"
  dynn_al_Bandanijani:0 "al-Bandanijani"
- dynn_al_Jalawla_i:0 "al-Jalawla'i"
+ dynn_al_Jalawla_i:0 "al-Jalawlai" # al-Jalawla'i
  dynn_al_Kirkuki:0 "al-Kirkuki"
  dynn_al_Khanijari:0 "al-Khanijari"
  dynn_ad_Daquqi:0 "ad-Daquqi"
@@ -326,7 +326,7 @@
  dynn_al_Ubulli:0 "al-Ubulli"
  dynn_al_Ubullawi:0 "al-Ubullawi"
  dynn_al_Baghdadi:0 "al-Baghdadi"
- dynn_al_Ba_qubi:0 "al-Ba'qubi"
+ dynn_al_Ba_qubi:0 "al-Baqubi" # al-Ba'qubi
  dynn_al_Ukbari:0 "al-Ukbari"
  dynn_an_Nahrawani:0 "an-Nahrawani"
  dynn_al_Uskafi:0 "al-Uskafi"
@@ -334,7 +334,7 @@
  dynn_al_Humani:0 "al-Humani"
  dynn_al_Humayni:0 "al-Humayni"
  dynn_al_Anbari:0 "al-Anbari"
- dynn_al_Karbala_i:0 "al-Karbala'i"
+ dynn_al_Karbala_i:0 "al-Karbalai" # al-Karbala'i
  dynn_al_Hiti:0 "al-Hiti"
  dynn_al_Badarayawi:0 "al-Badarayawi"
  dynn_al_Badari:0 "al-Badari"
@@ -367,7 +367,7 @@
  dynn_al_Furati:0 "al-Furati"
  dynn_ar_Rahbawi:0 "ar-Rahbawi"
  dynn_al_Hadithawi:0 "al-Hadithawi"
- dynn_al__Anawi:0 "al-'Anawi"
+ dynn_al__Anawi:0 "al-Anawi" # al-'Anawi
  dynn_al_Arbili:0 "al-Arbili"
  dynn_al_Khuftiyani:0 "al-Khuftiyani"
  dynn_ash_Shahrazuri:0 "ash-Shahrazuri"
@@ -399,17 +399,17 @@
  dynn_Jarashid:0 "Jarashid"
  dynn_Halabid:0 "Halabid"
  dynn_Afrinid:0 "Afrinid"
- dynn_A_zazid:0 "A'zazid"
+ dynn_A_zazid:0 "Azazid" # A'zazid
  dynn_Manbijid:0 "Manbijid"
- dynn_Buza_id:0 "Buza'id"
- dynn_Biza_id:0 "Biza'id"
+ dynn_Buza_id:0 "Buzaid" # Buza'id
+ dynn_Biza_id:0 "Bizaid" # Biza'id
  dynn_Khunasirid:0 "Khunasirid"
  dynn_Rusafid:0 "Rusafid"
  dynn_Qinnsrinid:0 "Qinnsrinid"
  dynn_Artahid:0 "Artahid"
  dynn_Ruhawid:0 "Ruhawid"
  dynn_Samsadid:0 "Samsadid"
- dynn_Mar_ashid:0 "Mar'ashid"
+ dynn_Mar_ashid:0 "Marashid" # Mar'ashid
  dynn_Aintabid:0 "Aintabid"
  dynn_Jarabulusid:0 "Jarabulusid"
  dynn_Himsid:0 "Himsid"
@@ -434,8 +434,8 @@
  dynn_Tartusid:0 "Tartusid"
  dynn_Dimashqid:0 "Dimashqid"
  dynn_Darayyawid:0 "Darayyawid"
- dynn_Izra_id:0 "Izra'id"
- dynn_Ba_labakkid:0 "Ba'labakkid"
+ dynn_Izra_id:0 "Izraid" # Izra'id
+ dynn_Ba_labakkid:0 "Balabakkid" # Ba'labakkid
  dynn_Anjarid:0 "Anjarid"
  dynn_Hawranid:0 "Hawranid"
  dynn_Busrawid:0 "Busrawid"
@@ -446,12 +446,12 @@
  dynn_Sukhnid:0 "Sukhnid"
  dynn_Rummanid:0 "Rummanid"
  dynn_Iraqid:0 "Iraqid"
- dynn_Samarra_id:0 "Samarra'id"
+ dynn_Samarra_id:0 "Samarraid" # Samarra'id
  dynn_Baladid:0 "Baladid"
- dynn_Ma_shuqid:0 "Ma'shuqid"
+ dynn_Ma_shuqid:0 "Mashuqid" # Ma'shuqid
  dynn_Hulwanid:0 "Hulwanid"
  dynn_Bandanijanid:0 "Bandanijanid"
- dynn_Jalawla_id:0 "Jalawla'id"
+ dynn_Jalawla_id:0 "Jalawlaid" # Jalawla'id
  dynn_Kirkukid:0 "Kirkukid"
  dynn_Khanijarid:0 "Khanijarid"
  dynn_Daquqid:0 "Daquqid"
@@ -475,7 +475,7 @@
  dynn_Ubullid:0 "Ubullid"
  dynn_Ubullawid:0 "Ubullawid"
  dynn_Baghdadid:0 "Baghdadid"
- dynn_Ba_qubid:0 "Ba'qubid"
+ dynn_Ba_qubid:0 "Baqubid" # Ba'qubid
  dynn_Ukbarid:0 "Ukbarid"
  dynn_Nahrawanid:0 "Nahrawanid"
  dynn_Uskafid:0 "Uskafid"
@@ -483,7 +483,7 @@
  dynn_Humanid:0 "Humanid"
  dynn_Humaynid:0 "Humaynid"
  dynn_Anbarid:0 "Anbarid"
- dynn_Karballa_id:0 "Karballa'id"
+ dynn_Karballa_id:0 "Karballaid" # Karballa'id
  dynn_Hitid:0 "Hitid"
  dynn_Badarayawid:0 "Badarayawid"
  dynn_Badarid:0 "Badarid"
@@ -491,7 +491,7 @@
  dynn_Bakusid:0 "Bakusid"
  dynn_Jazarid:0 "Jazarid"
  dynn_Jazirid:0 "Jazirid"
- dynn_Rabi_id:0 "Rabi'id"
+ dynn_Rabi_id:0 "Rabiid" # Rabi'id
  dynn_Mousalid:0 "Mousalid"
  dynn_Qayyarid:0 "Qayyarid"
  dynn_Naynawid:0 "Naynawid"
@@ -515,7 +515,7 @@
  dynn_Furatid:0 "Furatid"
  dynn_Rahbawid:0 "Rahbawid"
  dynn_Hadithawid:0 "Hadithawid"
- dynn__Anawid:0 "'Anawid"
+ dynn__Anawid:0 "Anawid" # 'Anawid
  dynn_Arbilid:0 "Arbilid"
  dynn_Khuftiyanid:0 "Khuftiyanid"
  dynn_Shahrazurid:0 "Shahrazurid"
@@ -535,12 +535,12 @@
  dynn_al_Karami:0 "al-Karami"
  dynn_al_Khalidi:0 "al-Khalidi"
  dynn_al_Majidi:0 "al-Majidi"
- dynn_al_Mas_udi:0 "al-Mas'udi"
- dynn_al_Mu_addami:0 "al-Mu'addami"
+ dynn_al_Mas_udi:0 "al-Masudi" # al-Mas'udi
+ dynn_al_Mu_addami:0 "al-Muaddami" # al-Mu'addami
  dynn_al_Muhsini:0 "al-Muhsini"
  dynn_al_Musawi:0 "al-Musawi"
  dynn_ar_Radhi:0 "ar-Radhi"
- dynn_as_Sa_udi:0 "as-Sa'udi"
+ dynn_as_Sa_udi:0 "as-Saudi" # as-Sa'udi
  dynn_as_Salahi:0 "as-Salahi"
  dynn_as_Sayfi:0 "as-Sayfi"
  dynn_ash_Sharafi:0 "ash-Sharafi"
@@ -554,7 +554,7 @@
  dynn_al_Ahmadi:0 "al-Ahmadi"
  dynn_al_Mundhiri:0 "al-Mundhiri"
  dynn_al_Alimi:0 "al-Alimi"
- dynn_an_Nu_mani:0 "an-Nu'mani"
+ dynn_an_Nu_mani:0 "an-Numani" # an-Nu'mani
  dynn_al_Anwari:0 "al-Anwari"
  dynn_al_Ayyubi:0 "al-Ayyubi"
  dynn_al_Ghalibi:0 "al-Ghalibi"
@@ -570,7 +570,7 @@
  dynn_al_Karimi:0 "al-Karimi"
  dynn_al_Khidri:0 "al-Khidri"
  dynn_al_Marwani:0 "al-Marwani"
- dynn_al_Mu_ayyadi:0 "al-Mu'ayyadi"
+ dynn_al_Mu_ayyadi:0 "al-Muayyadi" # al-Mu'ayyadi
  dynn_al_Mudhaffari:0 "al-Mudhaffari"
  dynn_an_Nasri:0 "an-Nasri"
  dynn_an_Nuri:0 "an-Nuri"
@@ -581,7 +581,7 @@
  dynn_al_Ubaydi:0 "al-Ubaydi"
  dynn_al_Umari:0 "al-Umari"
  dynn_al_Yasiri:0 "al-Yasiri"
- dynn_al_Ala_i:0 "al-Ala'i"
+ dynn_al_Ala_i:0 "al-Alai" # al-Ala'i
  dynn_al_Faruqi:0 "al-Faruqi"
  dynn_al_Farooqi:0 "al-Farooqi"
  dynn_al_Allawi:0 "al-Allawi"
@@ -595,35 +595,35 @@
  dynn_Faisalid:0 "Faisalid"
  dynn_Fayizid:0 "Fayizid"
  dynn_Isawid:0 "Isawid"
- dynn_Isma_ilid:0 "Isma'ilid"
+ dynn_Isma_ilid:0 "Ismailid" # Isma'ilid
  dynn_Ismatid:0 "Ismatid"
  dynn_Jamilid:0 "Jamilid"
  dynn_Karamid:0 "Karamid"
  dynn_Khalidid:0 "Khalidid"
  dynn_Majidid:0 "Majidid"
- dynn_Mas_udid:0 "Mas'udid"
- dynn_Mu_addamid:0 "Mu'addamid"
+ dynn_Mas_udid:0 "Masudid" # Mas'udid
+ dynn_Mu_addamid:0 "Muaddamid" # Mu'addamid
  dynn_Muhsinid:0 "Muhsinid"
  dynn_Musawid:0 "Musawid"
  dynn_Radhid:0 "Radhid"
- dynn_Sa_udid:0 "Sa'udid"
+ dynn_Sa_udid:0 "Saudid" # Sa'udid
  dynn_Salahid:0 "Salahid"
  dynn_Sayfid:0 "Sayfid"
  dynn_Sharafid:0 "Sharafid"
  dynn_Sirhanid:0 "Sirhanid"
  dynn_Tawfiqid:0 "Tawfiqid"
  dynn_Yahyawid:0 "Yahyawid"
- dynn_Yaq_ubid:0 "Yaq'ubid"
+ dynn_Yaq_ubid:0 "Yaqubid" # Yaq'ubid
  dynn_Yasarid:0 "Yasarid"
  dynn_Mundhirid:0 "Mundhirid"
  dynn_Alimid:0 "Alimid"
- dynn_Nu_manid:0 "Nu'manid"
+ dynn_Nu_manid:0 "Numanid" # Nu'manid
  dynn_Ghalibid:0 "Ghalibid"
  dynn_Ghanimid:0 "Ghanimid"
  dynn_Hafidhid:0 "Hafidhid"
  dynn_Jalilid:0 "Jalilid"
  dynn_Khidrid:0 "Khidrid"
- dynn_Mu_ayyadid:0 "Mu'ayyadid"
+ dynn_Mu_ayyadid:0 "Muayyadid" # Mu'ayyadid
  dynn_Mudhaffarid:0 "Mudhaffarid"
  dynn_Nurid:0 "Nurid"
  dynn_Qamarid:0 "Qamarid"
@@ -631,7 +631,7 @@
  dynn_Taymid:0 "Taymid"
  dynn_Ubaydid:0 "Ubaydid"
  dynn_Yasirid:0 "Yasirid"
- dynn_Ala_id:0 "Ala'id"
+ dynn_Ala_id:0 "Alaid" # Ala'id
  dynn_Faruqid:0 "Faruqid"
  dynn_Aqeelid:0 "Aqeelid"
  dynn_Nafisid:0 "Nafisid"
@@ -680,9 +680,9 @@
  dynn_al_Ibrahimi:0 "al-Ibrahimi"
  dynn_al_Idrisi:0 "al-Idrisi"
  dynn_al_Imrani:0 "al-Imrani"
- dynn_al_Isma_ili:0 "al-Isma'ili"
+ dynn_al_Isma_ili:0 "al-Ismaili" # al-Isma'ili
  dynn_al_Ishaqi:0 "al-Ishaqi"
- dynn_al_Ja_fari:0 "al-Ja'fari"
+ dynn_al_Ja_fari:0 "al-Jafari" # al-Ja'fari
  dynn_al_Jabari:0 "al-Jabari"
  dynn_al_Jamali:0 "al-Jamali"
  dynn_al_Jawdati:0 "al-Jawdati"
@@ -716,12 +716,12 @@
  dynn_al_Qatati:0 "al-Qatati"
  dynn_al_Quddusi:0 "al-Quddusi"
  dynn_al_Qurhubi:0 "al-Qurhubi"
- dynn_ar_Ra_ufi:0 "ar-Ra'ufi"
+ dynn_ar_Ra_ufi:0 "ar-Raufi" # ar-Ra'ufi
  dynn_ar_Rabihi:0 "ar-Rabihi"
  dynn_ar_Rafiqi:0 "ar-Rafiqi"
  dynn_ar_Rashidi:0 "ar-Rashidi"
  dynn_ar_Ridwani:0 "ar-Ridwani"
- dynn_as_Sa_idi:0 "as-Sa'idi"
+ dynn_as_Sa_idi:0 "as-Saidi" # as-Sa'idi
  dynn_as_Sabahi:0 "as-Sabahi"
  dynn_as_Sabiri:0 "as-Sabiri"
  dynn_as_Sabri:0 "as-Sabri"
@@ -730,7 +730,7 @@
  dynn_as_Samoudi:0 "as-Samoudi"
  dynn_as_Sawadi:0 "as-Sawadi"
  dynn_as_Sawdani:0 "as-Sawdani"
- dynn_ash_Sha_bani:0 "ash-Sha'bani"
+ dynn_ash_Sha_bani:0 "ash-Shabani" # ash-Sha'bani
  dynn_ash_Sharifi:0 "ash-Sharifi"
  dynn_as_Sufyani:0 "as-Sufyani"
  dynn_as_Suhaili:0 "as-Suhaili"
@@ -745,12 +745,12 @@
  dynn_al_Uthmani:0 "al-Uthmani"
  dynn_al_Wakili:0 "al-Wakili"
  dynn_al_Walidi:0 "al-Walidi"
- dynn_al_Ya_ishi:0 "al-Ya'ishi"
- dynn_al_Ya_qubi:0 "al-Ya'qubi"
+ dynn_al_Ya_ishi:0 "al-Yaishi" # al-Ya'ishi
+ dynn_al_Ya_qubi:0 "al-Yaqubi" # al-Ya'qubi
  dynn_al_Yassiri:0 "al-Yassiri"
  dynn_al_Yousefi:0 "al-Yousefi"
  dynn_al_Yusufi:0 "al-Yusufi"
- dynn_az_Za_emi:0 "az-Za'emi"
+ dynn_az_Za_emi:0 "az-Zaemi" # az-Za'emi
  dynn_az_Zahidi:0 "az-Zahidi"
  dynn_az_Zaini:0 "az-Zaini"
  dynn_az_Zakariyi:0 "az-Zakariyi"
@@ -819,17 +819,17 @@
  dynn_Qatatid:0 "Qatatid"
  dynn_Quddusid:0 "Quddusid"
  dynn_Qurhubid:0 "Qurhubid"
- dynn_Ra_ufid:0 "Ra'ufid"
+ dynn_Ra_ufid:0 "Raufid" # Ra'ufid
  dynn_Rabahid:0 "Rabahid"
  dynn_Rafiqid:0 "Rafiqid"
  dynn_Rashidid:0 "Rashidid"
  dynn_Ridwanid:0 "Ridwanid"
- dynn_Sa_idid:0 "Sa'idid"
+ dynn_Sa_idid:0 "Saidid" # Sa'idid
  dynn_Sabirid:0 "Sabirid"
  dynn_Sajidid:0 "Sajidid"
  dynn_Samoudd:0 "Samoudd"
  dynn_Sawadid:0 "Sawadid"
- dynn_Sha_banid:0 "Sha'banid"
+ dynn_Sha_banid:0 "Shabanid" # Sha'banid
  dynn_Sufyanid:0 "Sufyanid"
  dynn_Suhailid:0 "Suhailid"
  dynn_Tamimid:0 "Tamimid"
@@ -838,11 +838,11 @@
  dynn_Ulwanid:0 "Ulwanid"
  dynn_Usamid:0 "Usamid"
  dynn_Uthmanid:0 "Uthmanid"
- dynn_Ya_ishid:0 "Ya'ishid"
- dynn_Ya_qubid:0 "Ya'qubid"
+ dynn_Ya_ishid:0 "Yaishid" # Ya'ishid
+ dynn_Ya_qubid:0 "Yaqubid" # Ya'qubid
  dynn_Yassirid:0 "Yassirid"
  dynn_Yousefid:0 "Yousefid"
- dynn_Za_emid:0 "Za'emid"
+ dynn_Za_emid:0 "Zaemid" # Za'emid
  dynn_Zahidid:0 "Zahidid"
  dynn_Zainid:0 "Zainid"
  dynn_Zaynid:0 "Zaynid"
@@ -1108,23 +1108,23 @@
  dynn_Utkulan:0 "Utkulan"
  dynn_Hazfarum:0 "Hazfarum"
  dynn_Damran:0 "Damran"
- dynn_Hasi_um:0 "Hasi'um"
+ dynn_Hasi_um:0 "Hasium" # Hasi'um
  dynn_Suhaym:0 "Suhaym"
- dynn_Muha_nifum:0 "Muha'nifum"
+ dynn_Muha_nifum:0 "Muhanifum" # Muha'nifum
  dynn_Shamatan:0 "Shamatan"
- dynn_Sum_ay:0 "Sum'ay"
+ dynn_Sum_ay:0 "Sumay" # Sum'ay
  dynn_Damri:0 "Damri"
  dynn_Bata:0 "Bata"
- dynn_Sa_ran:0 "Sa'ran"
+ dynn_Sa_ran:0 "Saran" # Sa'ran
  dynn_Naamat:0 "Naamat"
  dynn_Kabir-Aqyan:0 "Kabir-Aqyan"
  dynn_Marathid:0 "Marathid"
  dynn_Sukhaym:0 "Sukhaym"
  dynn_Kabir-Khalil:0 "Kabir-Khalil"
- dynn_Yaz_an:0 "Yaz'an"
+ dynn_Yaz_an:0 "Yazan" # Yaz'an
  dynn_Zaltan:0 "Zaltan"
- dynn_Arba_nahan:0 "Arba'nahan"
- dynn_Muyati_um:0 "Muyati'um"
+ dynn_Arba_nahan:0 "Arbanahan" # Arba'nahan
+ dynn_Muyati_um:0 "Muyatium" # Muyati'um
  dynn_Hawlan:0 "Hawlan"
  dynn_Walikum:0 "Walikum"
  dynn_Aynawum:0 "Aynawum"
@@ -1157,20 +1157,20 @@
  dynn_Shahz:0 "Shahz"
  dynn_Lamasum:0 "Lamasum"
  dynn_Hadirum:0 "Hadirum"
- dynn_Mayfa_um:0 "Mayfa'um"
- dynn_Wa_rum:0 "Wa'rum"
+ dynn_Mayfa_um:0 "Mayfaum" # Mayfa'um
+ dynn_Wa_rum:0 "Warum" # Wa'rum
  dynn_Nagran:0 "Nagran"
  dynn_Raymatum:0 "Raymatum"
  dynn_Shaqr:0 "Shaqr"
  dynn_Sannatum:0 "Sannatum"
- dynn_Hawfa_il:0 "Hawfa'il"
+ dynn_Hawfa_il:0 "Hawfail" # Hawfa'il
  dynn_Harib:0 "Harib"
  dynn_Muhaqra:0 "Muhaqra"
  dynn_Maytam:0 "Maytam"
  dynn_Dhamari:0 "Dhamari"
  dynn_Dhubhan:0 "Dhubhan"
- dynn_Ma_afir:0 "Ma'afir"
- dynn_Quda_a:0 "Quda'a"
+ dynn_Ma_afir:0 "Maafir" # Ma'afir
+ dynn_Quda_a:0 "Qudaa" # Quda'a
  dynn_Radman:0 "Radman"
  dynn_Khawlan:0 "Khawlan"
  dynn_Madha:0 "Madha"

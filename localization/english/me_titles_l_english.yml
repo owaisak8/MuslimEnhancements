@@ -36,13 +36,13 @@
  d_laamp_me_maghila_article: "$DEFAULT_TITLE_NAME_ARTICLE$"
  d_laamp_me_munqidhi: "Sons of Munqidh"
  d_laamp_me_munqidhi_article: "$DEFAULT_TITLE_NAME_ARTICLE$"
- d_laamp_me_ba_alawi_1066: "Ba'Alawi Clan"
+ d_laamp_me_ba_alawi_1066: "BaAlawi Clan" # Ba'Alawi Clan
  d_laamp_me_ba_alawi_1066_article: "$DEFAULT_TITLE_NAME_ARTICLE$"
  d_laamp_me_ibn_as_sufi_1066: "Scholars of the Sacred Bloodline"
  d_laamp_me_ibn_as_sufi_1066_article: "$DEFAULT_TITLE_NAME_ARTICLE$"
  d_laamp_me_umayyad_andalus_1066: "Heirs of Umayyah"
  d_laamp_me_umayyad_andalus_1066_article: "$DEFAULT_TITLE_NAME_ARTICLE$"
- d_laamp_me_ba_alawi_1178: "Ba'Alawi Clan"
+ d_laamp_me_ba_alawi_1178: "BaAlawi Clan" # Ba'Alawi Clan
  d_laamp_me_ba_alawi_1178_article: "$DEFAULT_TITLE_NAME_ARTICLE$"
  d_laamp_me_umayyad_andalus_1178: "Teachers of Sharish"
  d_laamp_me_umayyad_andalus_1178_article: "$DEFAULT_TITLE_NAME_ARTICLE$"
@@ -90,8 +90,8 @@
  c_jerusalem_default_adj:0 "Jerusalemite"
  
  #Syria
- c_qalat_ja_bar:0 "Qal'at Ja'bar"
- c_qalat_ja_bar_adj:0 "Ja'bari"
+ c_qalat_ja_bar:0 "Qalat Jabar" # Qal'at Ja'bar
+ c_qalat_ja_bar_adj:0 "Jabari" # Ja'bari
  
  #Iraq
  c_al_hira:0 "al-Hirah" # al-Ḥirah
@@ -104,12 +104,12 @@
  #Yemen
  k_himyar:0 "Himyar" # Ḥimyar
  k_himyar_adj:0 "Himyari" # Ḥimyari
- d_saba:0 "Saba'"
- d_saba_adj:0 "Saba'i"
+ d_saba:0 "Saba" # Saba'
+ d_saba_adj:0 "Sabai" # Saba'i
  d_dhu_raydan:0 "Dhu Raydan"
  d_dhu_raydan_adj:0 "Raydani"
- c_ma_rib:0 "Ma'rib"
- c_ma_rib_adj:0 "Ma'ribi"
+ c_ma_rib:0 "Marib" # Ma'rib
+ c_ma_rib_adj:0 "Maribi" # Ma'ribi
 
  #(Caucasus)
  me_derbent_persian:0 "Darband"

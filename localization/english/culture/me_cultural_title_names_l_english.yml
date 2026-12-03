@@ -1,7 +1,7 @@
 ﻿l_english:
 
  ###Empire of Italia
- cn_italy_arabic:0 "al-'Ard al-Kabīrah" # al-'Arḍ al-Kabīrah
+ cn_italy_arabic:0 "al-Ard al-Kabirah" # al-'Arḍ al-Kabīrah
  cn_italy_arabic_adj:0 "Italian"
 
  ##Kingdom of Sicily
@@ -22,12 +22,12 @@
  cn_palermo_roman_adj:0 "Panormian"
  
  #Trapani
- cn_trapani_arabic:0 "'Atrabansh" 
- cn_trapani_arabic_adj:0 "'Atrabanshi"
+ cn_trapani_arabic:0 "Atrabansh"  # 'Atrabansh
+ cn_trapani_arabic_adj:0 "Atrabanshi" # 'Atrabanshi
  
  #Calatafimi
- cn_calatafimi_arabic:0 "Qal'at Fimi"
- cn_calatafimi_arabic_adj:0 "Fimī"
+ cn_calatafimi_arabic:0 "Qalat Fimi" # Qal'at Fimi
+ cn_calatafimi_arabic_adj:0 "Fimi" # Fimī
  
  #Mazara
  cn_mazara_arabic:0 "Mazar"
@@ -43,7 +43,7 @@
  
  #Cefalu
  cn_cefalu_arabic:0 "Jilfudi"
- cn_cefalu_arabic_adj:0 "Jilfudī"
+ cn_cefalu_arabic_adj:0 "Jilfudi" # Jilfudī
  cn_cefalu_roman:0 "Cephaloedium"
  cn_cefalu_roman_adj:0 "Cephaloedian"
  cn_cefalu_greek:0 "Kephaloídion"
@@ -70,7 +70,7 @@
  cn_lentini_roman_adj:0 "Leontinian"
  
  #Caltagirone
- cn_caltagirone_arabic:0 "Qal'at Ghiran"
+ cn_caltagirone_arabic:0 "Qalat Ghiran" # Qal'at Ghiran
  cn_caltagirone_arabic_adj:0 "Ghirani"
  
  #Castrogiovanni
@@ -86,8 +86,8 @@
  cn_grigenti_greek_adj:0 "Akragasian"
  
  #Caltanissetta
- cn_caltanisetta_arabic:0 "Qal'at al-Nisa'"
- cn_caltanisetta_arabic_adj:0 "Qal'at al-Nisa'"
+ cn_caltanisetta_arabic:0 "Qalat al-Nisa" # Qal'at al-Nisa'
+ cn_caltanisetta_arabic_adj:0 "Qalat al-Nisa" # Qal'at al-Nisa'
  cn_caltanisetta_roman:0 "Castra Nicia"
  cn_caltanisetta_roman_adj:0 "Nician"
  cn_caltanisetta_maltese:0 "Kaltanissetta"
@@ -142,7 +142,7 @@
  
  #Vieste
  cn_vieste_arabic:0 "Bistiyyah"
- cn_vieste_arabic_adj:0 "Bistī"
+ cn_vieste_arabic_adj:0 "Bisti" # Bistī
  
  #Capua
  cn_capua_arabic:0 "Qabwa"
@@ -180,7 +180,7 @@
  
  #Apulia
  cn_apulia_arabic:0 "Buliah"
- cn_apulia_arabic_adj:0 "Bulī"
+ cn_apulia_arabic_adj:0 "Buli" # Bulī
  cn_apulia_latin:0 "Puglia"
  cn_apulia_latin_adj:0 "Puglian"
  cn_apulia_norse:0 "Pulsland"
@@ -192,7 +192,7 @@
  
  #Trani
  cn_trani_arabic:0 "Tranah"
- cn_trani_arabic_adj:0 "Tranī"
+ cn_trani_arabic_adj:0 "Trani" # Tranī
  cn_trani_roman:0 "Turenum"
  cn_trani_roman_adj:0 "Turenian"
  
@@ -211,8 +211,8 @@
  cn_venosa_roman_adj:0 "Venusian"
  
  #Acerenza
- cn_acerenza_arabic:0 "'Akirnza"
- cn_acerenza_arabic_adj:0 "'Akirnzi"
+ cn_acerenza_arabic:0 "Akirnza" # 'Akirnza
+ cn_acerenza_arabic_adj:0 "Akirnzi" # 'Akirnzi
  cn_acerenza_greek:0 "Acheruntia"
  cn_acerenza_greek_adj:0 "Acheruntian"
  cn_acerenza_roman:0 "Aceruntia"
@@ -220,7 +220,7 @@
  
  #Bari
  cn_bari_arabic:0 "Bari"
- cn_bari_arabic_adj:0 "Barī"
+ cn_bari_arabic_adj:0 "Bari" # Barī
  cn_bari_roman:0 "Barium"
  cn_bari_roman_adj:0 "Barian"
  cn_bari_norse:0 "Bar"
@@ -247,14 +247,14 @@
  cn_lecce_roman_adj:0 "Licean"
  
  #Brindisi
- cn_brindisi_arabic:0 "'Abrintas"
- cn_brindisi_arabic_adj:0 "'Abrintasi"
+ cn_brindisi_arabic:0 "Abrintas" # 'Abrintas
+ cn_brindisi_arabic_adj:0 "Abrintasi" # 'Abrintasi
  cn_brindisi_roman:0 "Brindisium"
  cn_brindisi_roman_adj:0 "Brindisian"
  
  #Otranto (b_orlanto)
- cn_orlanto_arabic:0 "'Adhrant"
- cn_orlanto_arabic_adj:0 "'Adhranti"
+ cn_orlanto_arabic:0 "Adhrant" # 'Adhrant
+ cn_orlanto_arabic_adj:0 "Adhranti" # 'Adhranti
  cn_orlanto_roman:0 "Hydruntum"
  cn_orlanto_roman_adj:0 "Hydruntian"
  
@@ -280,15 +280,15 @@
  
  #Tursi (c_camarda)
  cn_tursi_arabic:0 "Tursi"
- cn_tursi_arabic_adj:0 "Tursī"
+ cn_tursi_arabic_adj:0 "Tursi" # Tursī
  cn_tursi_roman:0 "Tursium"
  cn_tursi_roman_adj:0 "Tursian"
  cn_tursi_greek:0 "Thyrsoí"
  cn_tursi_greek_adj:0 "Thyrsian"
  
  #Tricarico (b_stigliano)
- cn_tricarico_arabic:0 "Itrīgharqu"
- cn_tricarico_arabic_adj:0 "Itrīgharqi"
+ cn_tricarico_arabic:0 "Itrigharqu" # Itrīgharqu
+ cn_tricarico_arabic_adj:0 "Itrigharqi" # Itrīgharqi
  cn_tricarico_greek:0 "Triakrikon"
  cn_tricarico_greek_adj:0 "Triakrikonian"
  
@@ -317,8 +317,8 @@
  cn_squillace_greek_adj:0 "Skylakian"
  
  #Tropea
- cn_tropea_arabic:0 "'Atrabiyah"
- cn_tropea_arabic_adj:0 "'Atrabi"
+ cn_tropea_arabic:0 "Atrabiyah" # 'Atrabiyah
+ cn_tropea_arabic_adj:0 "Atrabi" # 'Atrabi
  cn_tropea_roman:0 "Tropaea"
  cn_tropea_roman_adj:0 "Tropaean"
  
@@ -328,7 +328,7 @@
  
  #Castrovillari
  cn_castrovillari_arabic:0 "Qatrubli"
- cn_castrovillari_arabic_adj:0 "Qatrublī"
+ cn_castrovillari_arabic_adj:0 "Qatrubli" # Qatrublī
  cn_castrovillari_roman:0 "Castrum Villarum"
  cn_castrovillari_roman_adj:0 "Castrian"
  cn_castrovillari_greek:0 "Neon Sassonio"
@@ -337,7 +337,7 @@
  cn_castrovillari_norman_adj:0 "Castrian"
  
  #Rossano
- cn_rossano_arabic:0 "Rusyanah'
+ cn_rossano_arabic:0 "Rusyanah"
  cn_rossano_arabic_adj:0 "Rusyani"
  cn_rossano_roman:0 "Roscianum"
  cn_rossano_roman_adj:0 "Roscianian"
@@ -396,8 +396,8 @@
  cn_turin_arabic_adj:0 "Taruni"
  
  #Lombardy
- cn_lombardia_arabic:0 "'Anbardiah" # 'Anbarḍiah
- cn_lombardia_arabic_adj:0 "'Anbardi" # 'Anbarḍi
+ cn_lombardia_arabic:0 "Anbardiah" # 'Anbarḍiah
+ cn_lombardia_arabic_adj:0 "Anbardi" # 'Anbarḍi
  
  #Pavia
  cn_pavia_arabic:0 "Babiah"
@@ -416,8 +416,8 @@
  cn_toscana_arabic_adj:0 "Tusqani"
  
  #Firenze
- cn_firenze_arabic:0 "'Ifluransah"
- cn_firenze_arabic_adj:0 "'Ifluransi"
+ cn_firenze_arabic:0 "Ifluransah" # 'Ifluransah
+ cn_firenze_arabic_adj:0 "Ifluransi" # 'Ifluransi
  
  
  ##Kingdom of Sardinia
@@ -459,11 +459,11 @@
  cn_ravenna_arabic_adj:0 "Rabni"
  
  #Rimini
- cn_rimini_arabic:0 "'Arimnis"
- cn_rimini_arabic_adj:0 "'Arimnisi"
+ cn_rimini_arabic:0 "Arimnis" # 'Arimnis
+ cn_rimini_arabic_adj:0 "Arimnisi" # 'Arimnisi
  
  #Ancona
- cn_ancona_arabic:0 "'Anqunah"
+ cn_ancona_arabic:0 "Anqunah" # 'Anqunah
  cn_ancona_arabic_adj:0 "Anquni"
  
  #Camerino
@@ -515,8 +515,8 @@
  cn_cyprus_arabic_adj:0 "Qubrusi"
  
  #Nicosia
- cn_nicosia_arabic:0 "al-'Afqusiyah"
- cn_nicosia_arabic_adj:0 "'Afqusi"
+ cn_nicosia_arabic:0 "al-Afqusiyah" # al-'Afqusiyah
+ cn_nicosia_arabic_adj:0 "Afqusi" # 'Afqusi
  
  #Famagusta
  cn_famagusta_arabic:0 "al-Maghusah" # al-Maghuṣah
@@ -590,8 +590,8 @@
  cn_arjesh_greek_adj:0 "Azesian"
  
  #Ani (Hayk)
- cn_ani_arabic:0 "Āna"
- cn_ani_arabic_adj:0 "Ānawi"
+ cn_ani_arabic:0 "Ana" # Āna
+ cn_ani_arabic_adj:0 "Anawi" # Ānawi
  
  #Kars
  cn_kars_arabic:0 "Qars" # Qarṣ
@@ -711,8 +711,8 @@
  cn_paidangaran_arabic_adj:0 "Baylaqani"
  
  #Aran
- cn_aran_arabic:0 "ar-Rān"
- cn_aran_arabic_adj:0 "Rāni"
+ cn_aran_arabic:0 "ar-Ran" # ar-Rān
+ cn_aran_arabic_adj:0 "Rani" # Rāni
  cn_aran_armenian:0 "Aghvank"
  cn_aran_armenian_adj:0 "Aghvankian"
  cn_aran_georgian:0 "Rani"
@@ -727,8 +727,8 @@
  cn_ganja_armenian_adj:0 "Gandzakian"
  
  #Barda
- cn_barda_arabic:0 "Bardha'ah"
- cn_barda_arabic_adj:0 "Bardha'i"
+ cn_barda_arabic:0 "Bardhaah" # Bardha'ah
+ cn_barda_arabic_adj:0 "Bardhai" # Bardha'i
  cn_barda_armenian:0 "Partaw"
  cn_barda_armenian_adj:0 "Partawian"
  cn_barda_georgian:0 "Bardavi"
@@ -773,8 +773,8 @@
  cn_alarcos_arabic_adj:0 "Araki"
  
  #Almaden
- cn_almaden_arabic:0 "al-Ma'din"
- cn_almaden_arabic_adj:0 "Ma'dini"
+ cn_almaden_arabic:0 "al-Madin" # al-Ma'din
+ cn_almaden_arabic_adj:0 "Madini" # Ma'dini
  
  #Ubeda
  cn_ubeda_arabic:0 "Ubbadah"
@@ -1057,7 +1057,7 @@
  cn_barbastro_arabic_adj:0 "Barbashtari"
  
  #Daroca
- cn_daroca_arabic:0 "Qal'at Daruqah"
+ cn_daroca_arabic:0 "Qalat Daruqah" # Qal'at Daruqah
  cn_daroca_arabic_adj:0 "Daruqi"
  
  #Monzon
@@ -1069,7 +1069,7 @@
  cn_caspe_arabic_adj:0 "Qasbi"
  
  #Calaceite
- cn_calaceite_arabic:0 "Qal'at Zayd"
+ cn_calaceite_arabic:0 "Qalat Zayd" # Qal'at Zayd
  cn_calaceite_arabic_adj:0 "Zaydi"
  
  #Berga
