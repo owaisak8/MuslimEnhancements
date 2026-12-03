@@ -94,16 +94,16 @@
  c_qalat_ja_bar_adj:0 "Ja'bari"
  
  #Iraq
- c_al_hira:0 "al-Ḥirah"
- c_al_hira_adj:0 "Ḥiri"
+ c_al_hira:0 "al-Hirah" # al-Ḥirah
+ c_al_hira_adj:0 "Hiri" # Ḥiri
  
  #Arabia
  c_dumat_al_jandal:0 "Dumat al-Jandal"
  c_dumat_al_jandal_adj:0 "Jandali"
  
  #Yemen
- k_himyar:0 "Ḥimyar"
- k_himyar_adj:0 "Ḥimyari"
+ k_himyar:0 "Himyar" # Ḥimyar
+ k_himyar_adj:0 "Himyari" # Ḥimyari
  d_saba:0 "Saba'"
  d_saba_adj:0 "Saba'i"
  d_dhu_raydan:0 "Dhu Raydan"

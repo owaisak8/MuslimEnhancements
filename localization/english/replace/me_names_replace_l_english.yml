@@ -45,7 +45,7 @@
  dynn_Banu_Wafid:0 "al-Wafidi"
  dynn_Tayyi:0 "at-Ta'ī"
  dynn_Jarrahid:0 "al-Jarrāhi" # al-Jarrāḥi
- dynn_Fadlid:0 "al-Faḍli"
+ dynn_Fadlid:0 "al-Fadli" # al-Faḍli
  dynn_Mirid:0 "al-Miri"
  dynn_Farajid:0 "al-Faraji"
  dynn_Azdid:0 "al-Azdi"
@@ -75,7 +75,7 @@
  ##Siqilli Names
  dynn_Kalbid:0 "al-Kalbi"
  dynn_Mdinid:0 "al-Madani"
- dynn_al-Hawasid:0 "al-Ḥawwāsi"
+ dynn_al-Hawasid:0 "al-Hawwāsi" # al-Ḥawwāsi
  dynn_at-Timnahid:0 "ath-Thumnawi"
  dynn_Sawdanid:0 "Sawdānid"
  

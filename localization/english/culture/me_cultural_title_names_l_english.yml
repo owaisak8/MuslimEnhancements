@@ -1,7 +1,7 @@
 ﻿l_english:
 
  ###Empire of Italia
- cn_italy_arabic:0 "al-'Arḍ al-Kabīrah"
+ cn_italy_arabic:0 "al-'Ard al-Kabīrah" # al-'Arḍ al-Kabīrah
  cn_italy_arabic_adj:0 "Italian"
 
  ##Kingdom of Sicily
@@ -205,8 +205,8 @@
  cn_siponto_greek_adj:0 "Sipian"
  
  #Venosa
- cn_venosa_arabic:0 "Binuṣah"
- cn_venosa_arabic_adj:0 "Binuṣi"
+ cn_venosa_arabic:0 "Binusah" # Binuṣah
+ cn_venosa_arabic_adj:0 "Binusi" # Binuṣi
  cn_venosa_roman:0 "Venusia"
  cn_venosa_roman_adj:0 "Venusian"
  
@@ -355,8 +355,8 @@
  cn_cotrone_greek_adj:0 "Krotonian"
  
  #Catanzaro
- cn_catanzaro_arabic:0 "Qatanṣar"
- cn_catanzaro_arabic_adj:0 "Qatanṣari"
+ cn_catanzaro_arabic:0 "Qatansar" # Qatanṣar
+ cn_catanzaro_arabic_adj:0 "Qatansari" # Qatanṣari
  cn_catanzaro_roman:0 "Catacium"
  cn_catanzaro_roman_adj:0 "Catacian"
  cn_catanzaro_greek:0 "Katantzàrion"
@@ -376,8 +376,8 @@
  cn_aquileia_arabic_adj:0 "Iklayi"
  
  #Trieste
- cn_trieste_arabic:0 "Iṣtajanku"
- cn_trieste_arabic_adj:0 "Iṣtajanki"
+ cn_trieste_arabic:0 "Istajanku" # Iṣtajanku
+ cn_trieste_arabic_adj:0 "Istajanki" # Iṣtajanki
  
  #Grado
  cn_grado_arabic:0 "Kradis"
@@ -396,8 +396,8 @@
  cn_turin_arabic_adj:0 "Taruni"
  
  #Lombardy
- cn_lombardia_arabic:0 "'Anbarḍiah"
- cn_lombardia_arabic_adj:0 "'Anbarḍi"
+ cn_lombardia_arabic:0 "'Anbardiah" # 'Anbarḍiah
+ cn_lombardia_arabic_adj:0 "'Anbardi" # 'Anbarḍi
  
  #Pavia
  cn_pavia_arabic:0 "Babiah"
@@ -471,8 +471,8 @@
  cn_camerino_arabic_adj:0 "Qamrini"
  
  #Pesaro
- cn_pesaro_arabic:0 "Biṣrah"
- cn_pesaro_arabic_adj:0 "Biṣri"
+ cn_pesaro_arabic:0 "Bisrah" # Biṣrah
+ cn_pesaro_arabic_adj:0 "Bisri" # Biṣri
  
  #Lanciano
  cn_lanciano_arabic:0 "Ankazmah"
@@ -501,8 +501,8 @@
  cn_krete_arabic_adj:0 "Iqritshi"
  
  #Chandax
- cn_chandax_arabic:0 "Rabḍ al-Khandaq"
- cn_chandax_arabic_adj:0 "Rabḍi"
+ cn_chandax_arabic:0 "Rabd al-Khandaq" # Rabḍ al-Khandaq
+ cn_chandax_arabic_adj:0 "Rabdi" # Rabḍi
  
  #Chania
  cn_chania_arabic:0 "al-Hanim"
@@ -594,8 +594,8 @@
  cn_ani_arabic_adj:0 "Ānawi"
  
  #Kars
- cn_kars_arabic:0 "Qarṣ"
- cn_kars_arabic_adj:0 "Qarṣi"
+ cn_kars_arabic:0 "Qars" # Qarṣ
+ cn_kars_arabic_adj:0 "Qarsi" # Qarṣi
  cn_kars_persian:0 "Qars"
  cn_kars_persian_adj:0 "Qarsi"
  cn_kars_kurdish:0 "Qers"
@@ -651,8 +651,8 @@
  cn_hamamshen_turkish_adj:0 "Hemşini"
  
  #Tskhumi
- cn_tskhumi_arabic:0 "Ṣukhum"
- cn_tskhumi_arabic_adj:0 "Ṣukhumi"
+ cn_tskhumi_arabic:0 "Sukhum" # Ṣukhum
+ cn_tskhumi_arabic_adj:0 "Sukhumi" # Ṣukhumi
  cn_tskhumi_turkish:0 "Suhum"
  cn_tskhumi_turkish_adj:0 "Suhumi"
  

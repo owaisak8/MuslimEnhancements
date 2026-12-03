@@ -42,10 +42,10 @@
  dynn_me_ar_rabii:0 "ar-Rabi'i"
  dynn_me_al_hanafi:0 "al-Hanafi"
  dynn_me_al_masruqi:0 "al-Masruqi"
- dynn_me_banu_damrah:0 "aḍ-Ḍamrawi"
+ dynn_me_banu_damrah:0 "ad-Damrawi" # aḍ-Ḍamrawi
  dynn_me_al_Khawlani:0 "al-Khawlani"
  dynn_me_al_Ghafiqi:0 "al-Ghafiqi"
- dynn_me_al_Quda_i:0 "al-Quḍā'i"
+ dynn_me_al_Quda_i:0 "al-Qudā'i" # al-Quḍā'i
  dynn_me_al_Munqidhi:0 "al-Munqidhi"
  dynn_me_al_Hawazini:0 "al-Hawazini"
  
@@ -56,7 +56,7 @@
  dynn_me_karrami:0 "al-Karrami"
  dynn_me_mudhhaj:0 "al-Mudhhaji" # al-Mudhḥaji
  dynn_me_jarashi:0 "al-Jarashi"
- dynn_me_fadlanid:0 "al-Faḍlani"
+ dynn_me_fadlanid:0 "al-Fadlani" # al-Faḍlani
  dynn_me_sulaymanid:0 "Sūlaymānid"
  dynn_me_harithi:0 "al-Harithi"
  dynn_me_murrid:0 "al-Murri"
@@ -169,15 +169,15 @@
  
  ## Sicilian Dynasties ##
  #Main Dynasties
- dynn_me_salimawid:0 "al-Muḍawi"
+ dynn_me_salimawid:0 "al-Mudawi" # al-Muḍawi
  dynn_me_sawadid:0 "as-Sawadi"
 
  #Minor emirs
  dynn_me_saraqusi:0 "as-Saraqusi"
- dynn_me_habashi:0 "al-Ḥabashī"
+ dynn_me_habashi:0 "al-Habashī" # al-Ḥabashī
  dynn_me_khinzir:0 "al-Khinzīrī"
  dynn_me_balawi:0 "al-Balawi"
- dynn_me_ad_dayf:0 "aḍ-Ḍayf"
+ dynn_me_ad_dayf:0 "ad-Dayf" # aḍ-Ḍayf
  dynn_me_qurhubi:0 "al-Qurhubi"
  dynn_me_jafarid:0 "al-Ja'fari"
  dynn_me_alid:0 "Alid"
